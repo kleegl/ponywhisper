@@ -2,7 +2,7 @@ import { contextBridge, ipcRenderer } from 'electron'
 import type { AppSettings, AudioMeter, AudioPipelineStatus, AudioSource, ExplanationRequest, ExplanationResponse, ModelKind, PonyWhisperApi, SavedSession, SessionDetails, SttStatus, TranscriptUpdate, UpdateStatus } from '../shared/contracts'
 
 const api: PonyWhisperApi = {
-  app: { bootstrap: () => ipcRenderer.invoke('app:bootstrap'), saveSettings: (settings: AppSettings) => ipcRenderer.invoke('app:save-settings', settings), openSupport: () => ipcRenderer.invoke('app:open-support') },
+  app: { bootstrap: () => ipcRenderer.invoke('app:bootstrap'), saveSettings: (settings: AppSettings) => ipcRenderer.invoke('app:save-settings', settings), setWindowAppearance: (appearance: { alwaysOnTop: boolean; opacity: number }) => ipcRenderer.invoke('app:set-window-appearance', appearance), openSupport: () => ipcRenderer.invoke('app:open-support') },
   updates: {
     getStatus: () => ipcRenderer.invoke('updates:status'),
     check: () => ipcRenderer.invoke('updates:check'),

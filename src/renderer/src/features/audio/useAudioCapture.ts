@@ -124,9 +124,8 @@ export function useAudioCapture() {
   }
 
   const stopSource = async (source: AudioSource): Promise<void> => {
-    // A provider can still emit a final frame while its WebSocket is closing.
-    // Never let that late frame repopulate a paused or finished live transcript.
-    acceptsTranscript.current[source] = false
+    // Keep accepting final phrases while the provider drains buffered audio.
+    // Finishing the whole session blocks updates separately in stopSession.
     const current = meters.find((meter) => meter.source === source)
     if (current?.state === 'capturing') {
       const meter = client.runtime === 'browser'
@@ -138,6 +137,7 @@ export function useAudioCapture() {
     }
     // Retry pipeline shutdown even if capture stopped during a previous attempt.
     const status = await client.audio.stopSource(source)
+    acceptsTranscript.current[source] = false
     setPipelineStatuses((currentStatuses) => ({ ...currentStatuses, [source]: status }))
   }
 

@@ -3,6 +3,15 @@
 This is the authoritative reference for PonyWhisper configuration. Preferences,
 the provider catalogue, and secrets are deliberately separate.
 
+Local transcription and explanations are available through the keyless
+`whisper` and `ollama` providers. See [local models on Windows](LOCAL-MODELS.md)
+for setup and first-run validation. The bundled presets are `whisper.small`
+and `ollama.qwen3.5:4b-q4_K_M`. Their catalogue entries declare `local: true`
+at the provider level and omit `keyRef`. Availability checks contact the local
+service and verify the loaded/installed model instead of requiring an API key.
+Local endpoints must be numeric HTTP loopback addresses; there is no cloud
+fallback. The services are started separately from Electron.
+
 | File | Purpose | Git status | Current runtime status |
 | --- | --- | --- | --- |
 | `settings.json` in `<userData>/config/` | User preferences and selected models | Local | Loaded at Electron startup |
@@ -29,6 +38,12 @@ run for a fresh user-data directory; remove that directory when intentionally
 testing first-run migration.
 
 ## `settings.json`
+
+`windowAlwaysOnTop` (boolean, default `false`) and `windowOpacity` (number from
+`0.35` to `1`, default `1`) control the Electron window. The header pin button
+and opacity slider update and save these immediately, including during a
+recording. Existing settings files receive the defaults on load. The opacity
+limit keeps controls readable and the window easy to find.
 
 `default-settings.json` is the source of defaults used by the settings dialog's
 **Reset** action. Reset deliberately preserves both languages, the selected

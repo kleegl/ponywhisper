@@ -1,11 +1,26 @@
 # AI explanations
 
 Clicking a transcript word sends one bounded request for a concise explanation.
+Selecting a sentence or paragraph in the transcript also requests a concise
+explanation of the selected passage. The word-click behavior remains available.
+Drag across two or more words and release the mouse to request a passage answer.
+In both separate and combined transcript views, a passage must belong to one
+audio source; a range crossing microphone and system segments is ignored.
+Selection works on finalized transcript text, so wait for Whisper to finish a
+phrase before dragging across it. A click after a drag does not replace the
+passage request with a single-word request.
 The renderer provides the selected word and a bounded local window of its
 current transcript text; the Electron main process validates the word position,
 builds the final context window, and calls the configured explanation adapter
 (OpenAI Responses, Gemini GenerateContent, or Anthropic Messages). Saved API keys are read by the main process from the per-user configuration;
 they are not returned to the renderer.
+
+When a local Ollama model is selected, the same prompt and history path uses
+the loopback Ollama adapter without an API key. Passage selection is limited to
+2,000 characters and verified against the current transcript by the main
+process. The passage prompt answers a question when the selection is a question;
+otherwise it explains the selected statement. No request fires merely because
+new speech is transcribed.
 
 ## Request contents
 

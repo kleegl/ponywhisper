@@ -27,6 +27,11 @@ invalid request/response calls fail before touching storage or a provider.
 
 ## Application lifecycle
 
+The main process applies saved always-on-top and opacity settings to each new
+BrowserWindow. A narrow IPC command validates 35–100% opacity and updates the
+current window while recording is active; it persists both values in user
+settings. The renderer never receives unrestricted window APIs.
+
 PonyWhisper has no menu-bar or background mode. Closing its final application
 window quits the process on macOS as well as other platforms. The normal
 `before-quit` path interrupts an unfinished session, closes local storage, and
@@ -86,6 +91,16 @@ instead of remaining indefinitely in the stopping state.
 
 ### PCM preparation and echo gate
 
+The optional `LocalWhisperManager` receives mono PCM16 at 16 kHz, accumulates
+bounded per-source phrase clips, and posts them to a loopback-only Python
+faster-whisper service. Each source retains an independent transcript; shared
+inference is serialized by the service. Stop waits for the remaining phrase
+within a bounded deadline before finishing the session. Ollama explanations
+reuse the existing prompt/history path through a native local chat adapter.
+Both providers are keyless and independently check actual model availability.
+They are explicit selections, with no cloud fallback or automatic model
+download from Electron. See [local-model setup and limits](LOCAL-MODELS.md).
+
 Microphone PCM passes through the typed preload bridge; the native system-audio helper sends PCM directly to the main process. The main-process `PcmPipeline` resolves the selected STT capture profile from `settings.json` and `models.json`, resamples when required, encodes Float32 or PCM16 frames, and groups them into the profile's target chunk duration.
 
 No PCM is persisted. The main process creates one independent provider stream
@@ -125,6 +140,9 @@ When `audioMode` is `speakers`, the pipeline applies a conservative first echo g
 When the user selects a transcript word, the main process builds a bounded
 context window and asks the configured OpenAI, Gemini, or Anthropic model for a
 brief explanation. A detailed request expands the preceding brief answer.
+The renderer also supports selecting a longer passage. The main process
+validates that selection against the supplied transcript window and uses a
+passage-specific prompt while retaining the same answer history and storage.
 Provider keys remain in `keys.json`; prompt construction and provider errors
 never cross the security boundary as raw secrets.
 

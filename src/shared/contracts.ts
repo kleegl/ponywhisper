@@ -35,7 +35,7 @@ export type SttConnectionState = 'idle' | 'connecting' | 'streaming' | 'reconnec
 
 export type SttStatus = {
   source: AudioSource
-  provider: 'soniox' | 'openai' | 'deepgram' | 'google'
+  provider: 'soniox' | 'openai' | 'deepgram' | 'google' | 'whisper'
   state: SttConnectionState
   message?: string
 }
@@ -53,6 +53,8 @@ export type ExplanationRequest = {
   anchor: string
   wordIndex: number
   transcriptText: string
+  /** Exact finalized transcript span selected by dragging; absent for a word click. */
+  selectedText?: string
 }
 
 export type ExplanationResult = {
@@ -81,6 +83,8 @@ export type ExplanationResponse =
 export type AudioMode = 'speakers' | 'headphones'
 
 export type AppSettings = {
+  windowAlwaysOnTop: boolean
+  windowOpacity: number
   /** Marks that the initial language and appearance setup was completed. */
   onboardingCompleted: boolean
   interfaceLanguage: 'Russian' | 'English' | 'zh-CN' | 'es' | 'pt-BR' | 'de' | 'ja' | 'tr' | 'th' | 'vi' | 'id' | 'fr' | 'it' | 'pl' | 'ro' | 'nl' | 'ko'
@@ -113,7 +117,7 @@ export type AppBootstrap = {
 
 /** Public model metadata; API keys never cross the process boundary. */
 export type ModelKind = 'stt' | 'base'
-export type ModelOption = { id: string; label: string; provider: string; kind: ModelKind }
+export type ModelOption = { id: string; label: string; provider: string; kind: ModelKind; local?: boolean }
 /** Public key metadata. The secret itself never crosses the main-process boundary. */
 export type ApiKeyProvider = { id: string; label: string; configured: boolean }
 export type ApiKeyCheckResult = { state: 'available' | 'invalid-key' | 'offline' | 'rate-limited' | 'provider-error' }
@@ -123,6 +127,7 @@ export type ModelCheckResult =
   | { state: 'invalid-key' }
   | { state: 'unavailable' }
   | { state: 'offline' }
+  | { state: 'local-offline' }
   | { state: 'rate-limited' }
   | { state: 'provider-error' }
 
@@ -163,7 +168,7 @@ export type UpdateStatus = {
 }
 
 export type PonyWhisperApi = {
-  app: { bootstrap(): Promise<AppBootstrap>; saveSettings(settings: AppSettings): Promise<AppSettings>; openSupport(): Promise<boolean> }
+  app: { bootstrap(): Promise<AppBootstrap>; saveSettings(settings: AppSettings): Promise<AppSettings>; setWindowAppearance(appearance: { alwaysOnTop: boolean; opacity: number }): Promise<void>; openSupport(): Promise<boolean> }
   updates: { getStatus(): Promise<UpdateStatus>; check(): Promise<void>; download(): Promise<void>; install(): Promise<boolean>; onStatus(listener: (status: UpdateStatus) => void): () => void }
   models: {
     list(kind: ModelKind): Promise<ModelOption[]>

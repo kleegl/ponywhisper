@@ -158,6 +158,8 @@ export function loadAppSettings(configDirectory: string): AppSettings {
     ? { modelId: 'openai.gpt-live-transcribe', modeId: 'default' }
     : { modelId: selectedSttModelId, modeId: readText(stt.modeId, defaultSettings.aimodels.stt.modeId) }
   return {
+    windowAlwaysOnTop: source.windowAlwaysOnTop === true,
+    windowOpacity: typeof source.windowOpacity === 'number' && Number.isFinite(source.windowOpacity) ? Math.min(1, Math.max(0.35, source.windowOpacity)) : 1,
     onboardingCompleted: source.onboardingCompleted === true,
     interfaceLanguage: source.interfaceLanguage === 'Russian' || source.interfaceLanguage === 'zh-CN' || source.interfaceLanguage === 'es' || source.interfaceLanguage === 'pt-BR' || source.interfaceLanguage === 'de' || source.interfaceLanguage === 'ja' || source.interfaceLanguage === 'tr' || source.interfaceLanguage === 'th' || source.interfaceLanguage === 'vi' || source.interfaceLanguage === 'id' || source.interfaceLanguage === 'fr' || source.interfaceLanguage === 'it' || source.interfaceLanguage === 'pl' || source.interfaceLanguage === 'ro' || source.interfaceLanguage === 'nl' || source.interfaceLanguage === 'ko' ? source.interfaceLanguage : 'English',
     conversationLanguage: normalizeConversationLanguage(source.conversationLanguage),

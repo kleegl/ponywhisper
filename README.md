@@ -10,17 +10,22 @@ on-demand AI hints and explanations for selected words in the transcript.
 - Brief hints and detailed explanations using a selected AI model.
 - Separate or combined transcript views, with optional local session history and export.
 - Localized interface, independently selectable conversation language, and light and dark themes.
+- Pin the desktop window above other windows and adjust its opacity while recording.
 - Native system-audio capture on macOS and Windows; no screen recording is requested.
+- Optional local Whisper transcription and Ollama explanations without API keys;
+  see [Windows setup](docs/LOCAL-MODELS.md).
 
 PonyWhisper sends audio to the selected transcription provider and transcript
-context to the selected explanation provider. API keys are stored locally as
+context to the selected explanation provider. Local providers process these
+on the same computer. Cloud-provider API keys are stored locally as
 plaintext JSON; raw audio is not saved locally. Read the [privacy notice](docs/PRIVACY.md) before using the app with
 sensitive conversations.
 
 ## Requirements and availability
 
 - macOS 14.2 or later (Apple Silicon or Intel), or Windows x64.
-- Internet access and API keys for compatible transcription and explanation providers.
+- Internet access and API keys for cloud providers, or downloaded local models
+  and running Whisper/Ollama services for offline inference.
 - Permission to use the microphone and, on macOS, system audio recording.
 
 The application is in development. Local Windows installers and macOS DMGs are
@@ -46,6 +51,10 @@ Add keys through the app settings. For development with a fresh user-data
 directory, `config/keys.example.json` can also be copied to the ignored
 `config/keys.json` and filled in locally. Never commit keys or post them in issues.
 The system-audio helpers require their platform's build tools; see the guides below.
+
+For the prepared local Whisper/Ollama setup on Windows, `npm run dev:local`
+starts missing services in the background, reuses running ones, then opens the
+app. See [local setup and testing](docs/LOCAL-MODELS.md).
 
 ```bash
 npm run typecheck       # TypeScript checks

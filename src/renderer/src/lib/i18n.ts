@@ -56,6 +56,17 @@ const baseCopy = {
 
 export const copy = {
   ko: {
+    windowAlwaysOnTop: 'Always on top',
+    windowAlwaysOnTopDescription: 'Keep the window above other windows',
+    windowOpacity: 'Window opacity',
+    windowOpacityValue: 'Opacity: {percent}%',
+    windowAppearanceError: 'Could not update the window.',
+
+    localWhisperProvider: "Whisper (로컬)",
+    localOllamaProvider: "Ollama (로컬)",
+    localWhisperSetup: "로컬 Whisper 서비스를 시작하고 모델을 불러오세요. API 키는 필요하지 않습니다.",
+    localOllamaSetup: "Ollama를 시작하고 선택한 모델을 설치하세요. API 키는 필요하지 않습니다.",
+    modelCheckLocalOffline: "로컬 서비스에 연결할 수 없습니다. 이 컴퓨터에서 서비스를 시작한 후 모델을 다시 확인하세요.",
     supportOpenError: "후원 페이지를 열지 못했습니다. 다시 시도하세요.",
     startSession: "세션 시작",
     pauseSession: "세션 일시 정지",
@@ -347,6 +358,17 @@ export const copy = {
     sttConnectionRestored: "연결됨",
   },
   nl: {
+    windowAlwaysOnTop: 'Always on top',
+    windowAlwaysOnTopDescription: 'Keep the window above other windows',
+    windowOpacity: 'Window opacity',
+    windowOpacityValue: 'Opacity: {percent}%',
+    windowAppearanceError: 'Could not update the window.',
+
+    localWhisperProvider: "Whisper (lokaal)",
+    localOllamaProvider: "Ollama (lokaal)",
+    localWhisperSetup: "Start de lokale Whisper-dienst en laad het model. Een API-sleutel is niet nodig.",
+    localOllamaSetup: "Start Ollama en installeer het geselecteerde model. Een API-sleutel is niet nodig.",
+    modelCheckLocalOffline: "De lokale dienst is niet beschikbaar. Start deze op deze computer en controleer het model opnieuw.",
     supportOpenError: "De steunpagina kon niet worden geopend. Probeer het opnieuw.",
     startSession: 'Sessie starten', pauseSession: 'Sessie pauzeren', endSession: 'Sessie beëindigen', confirmEndSession: 'Sessie beëindigen?', confirmEndSessionDescription: 'De transcriptie en uitleg worden van het scherm gewist. Een opgeslagen sessie blijft in de geschiedenis staan.', cancel: 'Annuleren', confirm: 'Sessie beëindigen', confirmSwitchSession: 'Van sessie wisselen?', confirmSwitchSessionDescription: 'De huidige opname wordt beëindigd en de geselecteerde sessie wordt geopend.', no: 'Nee', endAndSwitchSession: 'Ja, beëindigen en wisselen', sessionIdle: 'Klaar om te starten', sessionStarting: 'Starten…', sessionActive: 'Actief', sessionStopping: 'Beëindigen…', sessionPausing: 'Pauzeren…', sessionSwitching: 'Wisselen…', sessionPaused: 'Gepauzeerd', singleWindow: 'Eén venster', twoWindows: 'Twee vensters',
     history: 'Sessiegeschiedenis', support: 'Project steunen', settings: 'Instellingen', lightTheme: 'Licht thema inschakelen', darkTheme: 'Donker thema inschakelen', welcomeTitle: 'Welkom bij PonyWhisper', welcomeDescription: 'Een gratis assistent voor sollicitatiegesprekken en vergaderingen. Directe aanwijzingen en uitleg in realtime.', welcomeTheme: 'Weergave', welcomeInterfaceLanguage: 'Interfacetaal', welcomeConversationLanguage: 'Gesprekstaal', welcomeModelsTitle: 'Voordat je begint', welcomeModelsDescription: 'Kies modellen en voeg API-sleutels toe in de instellingen. Sleutels worden alleen lokaal opgeslagen.', welcomeStart: 'Aan de slag', you: 'Jij', participant: 'Gesprekspartner', combinedTranscript: 'Gecombineerde transcriptie', waitingForSpeech: 'Wachten op spraak…', startSessionHint: 'Start een sessie', transcriptPaused: 'Gepauzeerd', briefHint: 'Korte aanwijzing', detailedHint: 'Uitgebreide uitleg', details: 'Details', waitingSelection: 'Selecteer een woord in de transcriptie.', pressDetails: 'Kies ‘Details’.', explaining: 'Uitleg wordt gemaakt…', retry: 'Opnieuw proberen',
@@ -368,6 +390,17 @@ export const copy = {
   },
 
   ro: {
+    windowAlwaysOnTop: 'Always on top',
+    windowAlwaysOnTopDescription: 'Keep the window above other windows',
+    windowOpacity: 'Window opacity',
+    windowOpacityValue: 'Opacity: {percent}%',
+    windowAppearanceError: 'Could not update the window.',
+
+    localWhisperProvider: "Whisper (local)",
+    localOllamaProvider: "Ollama (local)",
+    localWhisperSetup: "Pornește serviciul local Whisper și încarcă modelul. Nu este necesară o cheie API.",
+    localOllamaSetup: "Pornește Ollama și instalează modelul selectat. Nu este necesară o cheie API.",
+    modelCheckLocalOffline: "Serviciul local nu este disponibil. Pornește-l pe acest computer și verifică din nou modelul.",
     supportOpenError: "Pagina de susținere nu a putut fi deschisă. Încearcă din nou.",
     startSession: 'Începe sesiunea', pauseSession: 'Pune sesiunea pe pauză', endSession: 'Încheie sesiunea', confirmEndSession: 'Închei sesiunea?', confirmEndSessionDescription: 'Transcrierea și explicațiile vor fi eliminate de pe ecran. Sesiunea salvată va rămâne în istoric.', cancel: 'Anulează', confirm: 'Încheie sesiunea', confirmSwitchSession: 'Schimbi sesiunea?', confirmSwitchSessionDescription: 'Înregistrarea curentă va fi încheiată, apoi va fi deschisă sesiunea selectată.', no: 'Nu', endAndSwitchSession: 'Da, încheie și schimbă', sessionIdle: 'Gata de pornire', sessionStarting: 'Se pornește…', sessionActive: 'În desfășurare', sessionStopping: 'Se încheie…', sessionPausing: 'Se pune pe pauză…', sessionSwitching: 'Se schimbă…', sessionPaused: 'În pauză', singleWindow: 'O fereastră', twoWindows: 'Două ferestre',
     history: 'Istoricul sesiunilor', support: 'Susține proiectul', settings: 'Setări', lightTheme: 'Activează tema luminoasă', darkTheme: 'Activează tema întunecată', welcomeTitle: 'Bine ai venit în PonyWhisper', welcomeDescription: 'Un asistent gratuit pentru interviuri și ședințe. Sugestii și explicații instantanee, în timp real.', welcomeTheme: 'Aspect', welcomeInterfaceLanguage: 'Limba interfeței', welcomeConversationLanguage: 'Limba conversației', welcomeModelsTitle: 'Înainte de a începe', welcomeModelsDescription: 'Alege modelele și adaugă cheile API în setări. Cheile sunt stocate numai pe dispozitiv.', welcomeStart: 'Începe', you: 'Tu', participant: 'Participant', combinedTranscript: 'Transcriere combinată', waitingForSpeech: 'Se așteaptă vorbirea…', startSessionHint: 'Începe o sesiune', transcriptPaused: 'În pauză', briefHint: 'Sugestie scurtă', detailedHint: 'Explicație detaliată', details: 'Detalii', waitingSelection: 'Selectează un cuvânt din transcriere.', pressDetails: 'Selectează „Detalii”.', explaining: 'Se generează explicația…', retry: 'Încearcă din nou',
@@ -389,6 +422,17 @@ export const copy = {
   },
 
   pl: {
+    windowAlwaysOnTop: 'Always on top',
+    windowAlwaysOnTopDescription: 'Keep the window above other windows',
+    windowOpacity: 'Window opacity',
+    windowOpacityValue: 'Opacity: {percent}%',
+    windowAppearanceError: 'Could not update the window.',
+
+    localWhisperProvider: "Whisper (lokalnie)",
+    localOllamaProvider: "Ollama (lokalnie)",
+    localWhisperSetup: "Uruchom lokalną usługę Whisper i załaduj model. Klucz API nie jest potrzebny.",
+    localOllamaSetup: "Uruchom Ollama i zainstaluj wybrany model. Klucz API nie jest potrzebny.",
+    modelCheckLocalOffline: "Usługa lokalna jest niedostępna. Uruchom ją na tym komputerze i ponownie sprawdź model.",
     supportOpenError: "Nie udało się otworzyć strony wsparcia. Spróbuj ponownie.",
     startSession: 'Rozpocznij sesję', pauseSession: 'Wstrzymaj sesję', endSession: 'Zakończ sesję', confirmEndSession: 'Zakończyć sesję?', confirmEndSessionDescription: 'Transkrypcja i wyjaśnienia zostaną usunięte z ekranu. Zapisana sesja pozostanie w historii.', cancel: 'Anuluj', confirm: 'Zakończ sesję', confirmSwitchSession: 'Zmienić sesję?', confirmSwitchSessionDescription: 'Bieżące nagrywanie zostanie zakończone, a wybrana sesja otwarta.', no: 'Nie', endAndSwitchSession: 'Tak, zakończ i zmień', sessionIdle: 'Gotowe do rozpoczęcia', sessionStarting: 'Uruchamianie…', sessionActive: 'W toku', sessionStopping: 'Kończenie…', sessionPausing: 'Wstrzymywanie…', sessionSwitching: 'Zmienianie…', sessionPaused: 'Wstrzymano', singleWindow: 'Jedno okno', twoWindows: 'Dwa okna',
     history: 'Historia sesji', support: 'Wesprzyj projekt', settings: 'Ustawienia', lightTheme: 'Włącz jasny motyw', darkTheme: 'Włącz ciemny motyw', welcomeTitle: 'Witaj w PonyWhisper', welcomeDescription: 'Bezpłatny asystent podczas rozmów kwalifikacyjnych i spotkań. Natychmiastowe wskazówki i wyjaśnienia w czasie rzeczywistym.', welcomeTheme: 'Wygląd', welcomeInterfaceLanguage: 'Język interfejsu', welcomeConversationLanguage: 'Język rozmowy', welcomeModelsTitle: 'Zanim zaczniesz', welcomeModelsDescription: 'Wybierz modele i dodaj klucze API w ustawieniach. Klucze są przechowywane tylko na urządzeniu.', welcomeStart: 'Rozpocznij', you: 'Ty', participant: 'Rozmówca', combinedTranscript: 'Wspólna transkrypcja', waitingForSpeech: 'Oczekiwanie na mowę…', startSessionHint: 'Rozpocznij sesję', transcriptPaused: 'Wstrzymano', briefHint: 'Krótka wskazówka', detailedHint: 'Szczegółowe wyjaśnienie', details: 'Szczegóły', waitingSelection: 'Wybierz słowo w transkrypcji.', pressDetails: 'Wybierz „Szczegóły”.', explaining: 'Trwa wyjaśnianie…', retry: 'Spróbuj ponownie',
@@ -410,6 +454,17 @@ export const copy = {
   },
 
   it: {
+    windowAlwaysOnTop: 'Always on top',
+    windowAlwaysOnTopDescription: 'Keep the window above other windows',
+    windowOpacity: 'Window opacity',
+    windowOpacityValue: 'Opacity: {percent}%',
+    windowAppearanceError: 'Could not update the window.',
+
+    localWhisperProvider: "Whisper (locale)",
+    localOllamaProvider: "Ollama (locale)",
+    localWhisperSetup: "Avvia il servizio Whisper locale e carica il modello. Non serve una chiave API.",
+    localOllamaSetup: "Avvia Ollama e installa il modello selezionato. Non serve una chiave API.",
+    modelCheckLocalOffline: "Il servizio locale non è disponibile. Avvialo su questo computer e verifica di nuovo il modello.",
     supportOpenError: "Impossibile aprire la pagina di supporto. Riprova.",
     startSession: 'Avvia sessione', pauseSession: 'Metti in pausa', endSession: 'Termina sessione', confirmEndSession: 'Terminare la sessione?', confirmEndSessionDescription: 'La trascrizione e le spiegazioni verranno rimosse dallo schermo. La sessione salvata resterà nella cronologia.', cancel: 'Annulla', confirm: 'Termina sessione', confirmSwitchSession: 'Cambiare sessione?', confirmSwitchSessionDescription: 'La registrazione attuale verrà terminata e sarà aperta la sessione selezionata.', no: 'No', endAndSwitchSession: 'Sì, termina e cambia', sessionIdle: 'Pronto per iniziare', sessionStarting: 'Avvio…', sessionActive: 'In corso', sessionStopping: 'Interruzione…', sessionPausing: 'Pausa…', sessionSwitching: 'Cambio…', sessionPaused: 'In pausa', singleWindow: 'Una finestra', twoWindows: 'Due finestre',
     history: 'Cronologia sessioni', support: 'Sostieni il progetto', settings: 'Impostazioni', lightTheme: 'Attiva tema chiaro', darkTheme: 'Attiva tema scuro', welcomeTitle: 'Benvenuto in PonyWhisper', welcomeDescription: 'Un assistente gratuito per colloqui e riunioni. Suggerimenti e spiegazioni immediati in tempo reale.', welcomeTheme: 'Aspetto', welcomeInterfaceLanguage: 'Lingua dell’interfaccia', welcomeConversationLanguage: 'Lingua della conversazione', welcomeModelsTitle: 'Prima di iniziare', welcomeModelsDescription: 'Seleziona i modelli e aggiungi le chiavi API nelle impostazioni. Le chiavi sono salvate solo sul dispositivo.', welcomeStart: 'Inizia', you: 'Tu', participant: 'Partecipante', combinedTranscript: 'Trascrizione combinata', waitingForSpeech: 'In attesa della voce…', startSessionHint: 'Avvia una sessione', transcriptPaused: 'In pausa', briefHint: 'Suggerimento breve', detailedHint: 'Spiegazione dettagliata', details: 'Dettagli', waitingSelection: 'Seleziona una parola nella trascrizione.', pressDetails: 'Seleziona «Dettagli».', explaining: 'Generazione della spiegazione…', retry: 'Riprova',
@@ -431,6 +486,17 @@ export const copy = {
   },
 
   fr: {
+    windowAlwaysOnTop: 'Always on top',
+    windowAlwaysOnTopDescription: 'Keep the window above other windows',
+    windowOpacity: 'Window opacity',
+    windowOpacityValue: 'Opacity: {percent}%',
+    windowAppearanceError: 'Could not update the window.',
+
+    localWhisperProvider: "Whisper (local)",
+    localOllamaProvider: "Ollama (local)",
+    localWhisperSetup: "Démarrez le service Whisper local et chargez le modèle. Aucune clé API nécessaire.",
+    localOllamaSetup: "Démarrez Ollama et installez le modèle sélectionné. Aucune clé API nécessaire.",
+    modelCheckLocalOffline: "Le service local est indisponible. Démarrez-le sur cet ordinateur et vérifiez à nouveau le modèle.",
     supportOpenError: "Impossible d’ouvrir la page de soutien. Réessayez.",
     startSession: 'Démarrer la session', pauseSession: 'Mettre en pause', endSession: 'Terminer la session', confirmEndSession: 'Terminer la session ?', confirmEndSessionDescription: 'La transcription et les explications seront effacées de l’écran. La session enregistrée restera dans l’historique.', cancel: 'Annuler', confirm: 'Terminer la session', confirmSwitchSession: 'Changer de session ?', confirmSwitchSessionDescription: 'L’enregistrement actuel sera terminé, puis la session sélectionnée sera ouverte.', no: 'Non', endAndSwitchSession: 'Oui, terminer et changer', sessionIdle: 'Prêt à démarrer', sessionStarting: 'Démarrage…', sessionActive: 'En cours', sessionStopping: 'Arrêt…', sessionPausing: 'Mise en pause…', sessionSwitching: 'Changement…', sessionPaused: 'En pause', singleWindow: 'Une fenêtre', twoWindows: 'Deux fenêtres',
     history: 'Historique des sessions', support: 'Soutenir le projet', settings: 'Paramètres', lightTheme: 'Activer le thème clair', darkTheme: 'Activer le thème sombre', welcomeTitle: 'Bienvenue dans PonyWhisper', welcomeDescription: 'Un assistant gratuit pour les entretiens et les réunions. Des suggestions et des explications instantanées en temps réel.', welcomeTheme: 'Apparence', welcomeInterfaceLanguage: 'Langue de l’interface', welcomeConversationLanguage: 'Langue de la conversation', welcomeModelsTitle: 'Avant de commencer', welcomeModelsDescription: 'Choisissez les modèles et ajoutez les clés API dans les paramètres. Les clés sont stockées uniquement sur votre appareil.', welcomeStart: 'Commencer', you: 'Vous', participant: 'Participant', combinedTranscript: 'Transcription combinée', waitingForSpeech: 'En attente de parole…', startSessionHint: 'Démarrez une session', transcriptPaused: 'En pause', briefHint: 'Suggestion courte', detailedHint: 'Explication détaillée', details: 'Détails', waitingSelection: 'Sélectionnez un mot dans la transcription.', pressDetails: 'Sélectionnez « Détails ».', explaining: 'Explication en cours…', retry: 'Réessayer',
@@ -452,6 +518,17 @@ export const copy = {
   },
 
   id: {
+    windowAlwaysOnTop: 'Always on top',
+    windowAlwaysOnTopDescription: 'Keep the window above other windows',
+    windowOpacity: 'Window opacity',
+    windowOpacityValue: 'Opacity: {percent}%',
+    windowAppearanceError: 'Could not update the window.',
+
+    localWhisperProvider: "Whisper (lokal)",
+    localOllamaProvider: "Ollama (lokal)",
+    localWhisperSetup: "Jalankan layanan Whisper lokal dan muat modelnya. Kunci API tidak diperlukan.",
+    localOllamaSetup: "Jalankan Ollama dan instal model yang dipilih. Kunci API tidak diperlukan.",
+    modelCheckLocalOffline: "Layanan lokal tidak tersedia. Jalankan di komputer ini lalu periksa model lagi.",
     supportOpenError: "Halaman dukungan tidak dapat dibuka. Coba lagi.",
     startSession: 'Mulai sesi', pauseSession: 'Jeda sesi', endSession: 'Akhiri sesi', confirmEndSession: 'Akhiri sesi?', confirmEndSessionDescription: 'Transkrip dan penjelasan akan dihapus dari layar. Sesi yang disimpan tetap ada di riwayat.', cancel: 'Batal', confirm: 'Akhiri sesi', confirmSwitchSession: 'Ganti sesi?', confirmSwitchSessionDescription: 'Rekaman saat ini akan diakhiri, lalu sesi yang dipilih akan dibuka.', no: 'Tidak', endAndSwitchSession: 'Ya, akhiri dan ganti', sessionIdle: 'Siap dimulai', sessionStarting: 'Memulai…', sessionActive: 'Berlangsung', sessionStopping: 'Mengakhiri…', sessionPausing: 'Menjeda…', sessionSwitching: 'Mengganti…', sessionPaused: 'Dijeda', singleWindow: 'Satu jendela', twoWindows: 'Dua jendela',
     history: 'Riwayat sesi', support: 'Dukung proyek', settings: 'Pengaturan', lightTheme: 'Aktifkan tema terang', darkTheme: 'Aktifkan tema gelap', welcomeTitle: 'Selamat datang di PonyWhisper', welcomeDescription: 'Asisten gratis untuk wawancara dan rapat. Petunjuk serta penjelasan instan secara real time.', welcomeTheme: 'Tampilan', welcomeInterfaceLanguage: 'Bahasa antarmuka', welcomeConversationLanguage: 'Bahasa percakapan', welcomeModelsTitle: 'Sebelum memulai', welcomeModelsDescription: 'Pilih model dan tambahkan kunci API di Pengaturan. Kunci hanya disimpan di perangkat.', welcomeStart: 'Mulai', you: 'Anda', participant: 'Peserta', combinedTranscript: 'Transkrip gabungan', waitingForSpeech: 'Menunggu percakapan…', startSessionHint: 'Mulai sesi', transcriptPaused: 'Dijeda', briefHint: 'Petunjuk singkat', detailedHint: 'Penjelasan terperinci', details: 'Detail', waitingSelection: 'Pilih kata dalam transkrip.', pressDetails: 'Pilih “Detail”.', explaining: 'Menjelaskan…', retry: 'Coba lagi',
@@ -473,6 +550,17 @@ export const copy = {
   },
 
   vi: {
+    windowAlwaysOnTop: 'Always on top',
+    windowAlwaysOnTopDescription: 'Keep the window above other windows',
+    windowOpacity: 'Window opacity',
+    windowOpacityValue: 'Opacity: {percent}%',
+    windowAppearanceError: 'Could not update the window.',
+
+    localWhisperProvider: "Whisper (cục bộ)",
+    localOllamaProvider: "Ollama (cục bộ)",
+    localWhisperSetup: "Khởi động dịch vụ Whisper cục bộ và tải mô hình. Không cần khóa API.",
+    localOllamaSetup: "Khởi động Ollama và cài đặt mô hình đã chọn. Không cần khóa API.",
+    modelCheckLocalOffline: "Dịch vụ cục bộ không khả dụng. Hãy khởi động trên máy tính này và kiểm tra lại mô hình.",
     supportOpenError: "Không thể mở trang ủng hộ. Vui lòng thử lại.",
     startSession: 'Bắt đầu phiên', pauseSession: 'Tạm dừng phiên', endSession: 'Kết thúc phiên', confirmEndSession: 'Kết thúc phiên?', confirmEndSessionDescription: 'Bản chép lời và giải thích sẽ bị xóa khỏi màn hình. Phiên đã lưu vẫn còn trong lịch sử.', cancel: 'Hủy', confirm: 'Kết thúc phiên', confirmSwitchSession: 'Chuyển phiên?', confirmSwitchSessionDescription: 'Bản ghi hiện tại sẽ kết thúc, sau đó phiên đã chọn sẽ được mở.', no: 'Không', endAndSwitchSession: 'Có, kết thúc và chuyển', sessionIdle: 'Sẵn sàng bắt đầu', sessionStarting: 'Đang bắt đầu…', sessionActive: 'Đang chạy', sessionStopping: 'Đang kết thúc…', sessionPausing: 'Đang tạm dừng…', sessionSwitching: 'Đang chuyển…', sessionPaused: 'Đã tạm dừng', singleWindow: 'Một cửa sổ', twoWindows: 'Hai cửa sổ',
     history: 'Lịch sử phiên', support: 'Ủng hộ dự án', settings: 'Cài đặt', lightTheme: 'Bật giao diện sáng', darkTheme: 'Bật giao diện tối', welcomeTitle: 'Chào mừng đến với PonyWhisper', welcomeDescription: 'Trợ lý miễn phí cho phỏng vấn và cuộc họp. Gợi ý và giải thích tức thì theo thời gian thực.', welcomeTheme: 'Giao diện', welcomeInterfaceLanguage: 'Ngôn ngữ giao diện', welcomeConversationLanguage: 'Ngôn ngữ hội thoại', welcomeModelsTitle: 'Trước khi bắt đầu', welcomeModelsDescription: 'Chọn mô hình và thêm khóa API trong phần cài đặt. Khóa chỉ được lưu trên máy.', welcomeStart: 'Bắt đầu', you: 'Bạn', participant: 'Người tham gia', combinedTranscript: 'Bản chép lời chung', waitingForSpeech: 'Đang chờ lời nói…', startSessionHint: 'Bắt đầu một phiên', transcriptPaused: 'Đã tạm dừng', briefHint: 'Gợi ý ngắn', detailedHint: 'Giải thích chi tiết', details: 'Chi tiết', waitingSelection: 'Chọn một từ trong bản chép lời.', pressDetails: 'Chọn “Chi tiết”.', explaining: 'Đang giải thích…', retry: 'Thử lại',
@@ -494,6 +582,17 @@ export const copy = {
   },
 
   th: {
+    windowAlwaysOnTop: 'Always on top',
+    windowAlwaysOnTopDescription: 'Keep the window above other windows',
+    windowOpacity: 'Window opacity',
+    windowOpacityValue: 'Opacity: {percent}%',
+    windowAppearanceError: 'Could not update the window.',
+
+    localWhisperProvider: "Whisper (ในเครื่อง)",
+    localOllamaProvider: "Ollama (ในเครื่อง)",
+    localWhisperSetup: "เริ่มบริการ Whisper ในเครื่องและโหลดโมเดล ไม่ต้องใช้คีย์ API",
+    localOllamaSetup: "เริ่ม Ollama และติดตั้งโมเดลที่เลือก ไม่ต้องใช้คีย์ API",
+    modelCheckLocalOffline: "ไม่สามารถใช้บริการในเครื่องได้ โปรดเริ่มบริการบนคอมพิวเตอร์เครื่องนี้แล้วตรวจสอบโมเดลอีกครั้ง",
     supportOpenError: "ไม่สามารถเปิดหน้าสนับสนุนได้ โปรดลองอีกครั้ง",
     startSession: 'เริ่มเซสชัน', pauseSession: 'หยุดเซสชันชั่วคราว', endSession: 'จบเซสชัน', confirmEndSession: 'จบเซสชันหรือไม่?', confirmEndSessionDescription: 'ข้อความถอดเสียงและคำอธิบายจะถูกล้างออกจากหน้าจอ เซสชันที่บันทึกไว้จะยังอยู่ในประวัติ', cancel: 'ยกเลิก', confirm: 'จบเซสชัน', confirmSwitchSession: 'เปลี่ยนเซสชันหรือไม่?', confirmSwitchSessionDescription: 'การบันทึกปัจจุบันจะสิ้นสุดลง แล้วเปิดเซสชันที่เลือก', no: 'ไม่', endAndSwitchSession: 'ใช่ จบและเปลี่ยน', sessionIdle: 'พร้อมเริ่ม', sessionStarting: 'กำลังเริ่ม…', sessionActive: 'กำลังทำงาน', sessionStopping: 'กำลังจบ…', sessionPausing: 'กำลังหยุดชั่วคราว…', sessionSwitching: 'กำลังเปลี่ยน…', sessionPaused: 'หยุดชั่วคราว', singleWindow: 'หน้าต่างเดียว', twoWindows: 'สองหน้าต่าง',
     history: 'ประวัติเซสชัน', support: 'สนับสนุนโครงการ', settings: 'การตั้งค่า', lightTheme: 'เปิดธีมสว่าง', darkTheme: 'เปิดธีมมืด', welcomeTitle: 'ยินดีต้อนรับสู่ PonyWhisper', welcomeDescription: 'ผู้ช่วยฟรีสำหรับการสัมภาษณ์และการประชุม พร้อมคำแนะนำและคำอธิบายทันทีแบบเรียลไทม์', welcomeTheme: 'ลักษณะที่ปรากฏ', welcomeInterfaceLanguage: 'ภาษาของอินเทอร์เฟซ', welcomeConversationLanguage: 'ภาษาการสนทนา', welcomeModelsTitle: 'ก่อนเริ่มต้น', welcomeModelsDescription: 'เลือกโมเดลและเพิ่มคีย์ API ในการตั้งค่า คีย์จะจัดเก็บไว้ในเครื่องเท่านั้น', welcomeStart: 'เริ่มต้น', you: 'คุณ', participant: 'คู่สนทนา', combinedTranscript: 'ข้อความถอดเสียงรวม', waitingForSpeech: 'กำลังรอเสียงพูด…', startSessionHint: 'เริ่มเซสชัน', transcriptPaused: 'หยุดชั่วคราว', briefHint: 'คำแนะนำสั้น ๆ', detailedHint: 'คำอธิบายโดยละเอียด', details: 'รายละเอียด', waitingSelection: 'เลือกคำในข้อความถอดเสียง', pressDetails: 'เลือก “รายละเอียด”', explaining: 'กำลังอธิบาย…', retry: 'ลองอีกครั้ง',
@@ -515,6 +614,17 @@ export const copy = {
   },
 
   tr: {
+    windowAlwaysOnTop: 'Always on top',
+    windowAlwaysOnTopDescription: 'Keep the window above other windows',
+    windowOpacity: 'Window opacity',
+    windowOpacityValue: 'Opacity: {percent}%',
+    windowAppearanceError: 'Could not update the window.',
+
+    localWhisperProvider: "Whisper (yerel)",
+    localOllamaProvider: "Ollama (yerel)",
+    localWhisperSetup: "Yerel Whisper hizmetini başlatın ve modeli yükleyin. API anahtarı gerekmez.",
+    localOllamaSetup: "Ollama uygulamasını başlatın ve seçilen modeli kurun. API anahtarı gerekmez.",
+    modelCheckLocalOffline: "Yerel hizmet kullanılamıyor. Bu bilgisayarda başlatın ve modeli yeniden kontrol edin.",
     supportOpenError: "Destek sayfası açılamadı. Tekrar deneyin.",
     startSession: 'Oturumu başlat', pauseSession: 'Oturumu duraklat', endSession: 'Oturumu bitir', confirmEndSession: 'Oturum bitirilsin mi?', confirmEndSessionDescription: 'Transkript ve açıklamalar ekrandan temizlenecek. Kaydedilmiş oturum geçmişte kalacak.', cancel: 'İptal', confirm: 'Oturumu bitir', confirmSwitchSession: 'Oturum değiştirilsin mi?', confirmSwitchSessionDescription: 'Geçerli kayıt bitirilecek ve seçilen oturum açılacak.', no: 'Hayır', endAndSwitchSession: 'Evet, bitir ve değiştir', sessionIdle: 'Başlamaya hazır', sessionStarting: 'Başlatılıyor…', sessionActive: 'Devam ediyor', sessionStopping: 'Bitiriliyor…', sessionPausing: 'Duraklatılıyor…', sessionSwitching: 'Değiştiriliyor…', sessionPaused: 'Duraklatıldı', singleWindow: 'Tek pencere', twoWindows: 'İki pencere',
     history: 'Oturum geçmişi', support: 'Projeyi destekle', settings: 'Ayarlar', lightTheme: 'Açık temayı etkinleştir', darkTheme: 'Koyu temayı etkinleştir', welcomeTitle: 'PonyWhisper’a hoş geldiniz', welcomeDescription: 'Mülakatlar ve toplantılar için ücretsiz yardımcınız. Gerçek zamanlı, anında ipuçları ve açıklamalar.', welcomeTheme: 'Görünüm', welcomeInterfaceLanguage: 'Arayüz dili', welcomeConversationLanguage: 'Konuşma dili', welcomeModelsTitle: 'Başlamadan önce', welcomeModelsDescription: 'Ayarlardan modelleri seçin ve API anahtarlarını ekleyin. Anahtarlar yalnızca cihazınızda saklanır.', welcomeStart: 'Başla', you: 'Siz', participant: 'Katılımcı', combinedTranscript: 'Birleştirilmiş transkript', waitingForSpeech: 'Konuşma bekleniyor…', startSessionHint: 'Bir oturum başlatın', transcriptPaused: 'Duraklatıldı', briefHint: 'Kısa ipucu', detailedHint: 'Ayrıntılı açıklama', details: 'Ayrıntılar', waitingSelection: 'Transkriptten bir kelime seçin.', pressDetails: '“Ayrıntılar”ı seçin.', explaining: 'Açıklanıyor…', retry: 'Tekrar dene',
@@ -536,6 +646,17 @@ export const copy = {
   },
 
   ja: {
+    windowAlwaysOnTop: 'Always on top',
+    windowAlwaysOnTopDescription: 'Keep the window above other windows',
+    windowOpacity: 'Window opacity',
+    windowOpacityValue: 'Opacity: {percent}%',
+    windowAppearanceError: 'Could not update the window.',
+
+    localWhisperProvider: "Whisper（ローカル）",
+    localOllamaProvider: "Ollama（ローカル）",
+    localWhisperSetup: "ローカルの Whisper サービスを起動し、モデルを読み込んでください。API キーは不要です。",
+    localOllamaSetup: "Ollama を起動し、選択したモデルをインストールしてください。API キーは不要です。",
+    modelCheckLocalOffline: "ローカルサービスを利用できません。このコンピューターで起動してモデルを再確認してください。",
     supportOpenError: "支援ページを開けませんでした。もう一度お試しください。",
     startSession: 'セッションを開始', pauseSession: 'セッションを一時停止', endSession: 'セッションを終了', confirmEndSession: 'セッションを終了しますか？', confirmEndSessionDescription: '文字起こしと説明が画面から消去されます。保存済みのセッションは履歴に残ります。', cancel: 'キャンセル', confirm: 'セッションを終了', confirmSwitchSession: 'セッションを切り替えますか？', confirmSwitchSessionDescription: '現在の録音を終了して、選択したセッションを開きます。', no: 'いいえ', endAndSwitchSession: '終了して切り替える', sessionIdle: '開始できます', sessionStarting: '開始中…', sessionActive: '実行中', sessionStopping: '終了中…', sessionPausing: '一時停止中…', sessionSwitching: '切り替え中…', sessionPaused: '一時停止中', singleWindow: '1つのウィンドウ', twoWindows: '2つのウィンドウ',
     history: 'セッション履歴', support: 'プロジェクトを支援', settings: '設定', lightTheme: 'ライトテーマを有効にする', darkTheme: 'ダークテーマを有効にする', welcomeTitle: 'PonyWhisper へようこそ', welcomeDescription: '面接や会議で役立つ無料アシスタント。リアルタイムでヒントと説明を提供します。', welcomeTheme: '外観', welcomeInterfaceLanguage: '表示言語', welcomeConversationLanguage: '会話の言語', welcomeModelsTitle: '始める前に', welcomeModelsDescription: '設定でモデルを選択し、API キーを追加してください。キーはローカルにのみ保存されます。', welcomeStart: '始める', you: 'あなた', participant: '相手', combinedTranscript: '統合された文字起こし', waitingForSpeech: '音声を待機中…', startSessionHint: 'セッションを開始してください', transcriptPaused: '一時停止中', briefHint: '簡単なヒント', detailedHint: '詳しい説明', details: '詳細', waitingSelection: '文字起こしの単語を選択してください。', pressDetails: '「詳細」を選択してください。', explaining: '説明を生成中…', retry: '再試行',
@@ -557,6 +678,17 @@ export const copy = {
   },
 
   de: {
+    windowAlwaysOnTop: 'Always on top',
+    windowAlwaysOnTopDescription: 'Keep the window above other windows',
+    windowOpacity: 'Window opacity',
+    windowOpacityValue: 'Opacity: {percent}%',
+    windowAppearanceError: 'Could not update the window.',
+
+    localWhisperProvider: "Whisper (lokal)",
+    localOllamaProvider: "Ollama (lokal)",
+    localWhisperSetup: "Starte den lokalen Whisper-Dienst und lade das Modell. Ein API-Schlüssel ist nicht nötig.",
+    localOllamaSetup: "Starte Ollama und installiere das gewählte Modell. Ein API-Schlüssel ist nicht nötig.",
+    modelCheckLocalOffline: "Der lokale Dienst ist nicht verfügbar. Starte ihn auf diesem Computer und prüfe das Modell erneut.",
     supportOpenError: "Die Unterstützungsseite konnte nicht geöffnet werden. Bitte erneut versuchen.",
     startSession: 'Sitzung starten', pauseSession: 'Sitzung pausieren', endSession: 'Sitzung beenden', confirmEndSession: 'Sitzung beenden?', confirmEndSessionDescription: 'Das Transkript und die Erklärungen werden vom Bildschirm entfernt. Eine gespeicherte Sitzung bleibt im Verlauf erhalten.', cancel: 'Abbrechen', confirm: 'Sitzung beenden', confirmSwitchSession: 'Sitzung wechseln?', confirmSwitchSessionDescription: 'Die aktuelle Aufnahme wird beendet und die ausgewählte Sitzung geöffnet.', no: 'Nein', endAndSwitchSession: 'Ja, beenden und wechseln', sessionIdle: 'Startbereit', sessionStarting: 'Wird gestartet…', sessionActive: 'Läuft', sessionStopping: 'Wird beendet…', sessionPausing: 'Wird pausiert…', sessionSwitching: 'Wird gewechselt…', sessionPaused: 'Pausiert', singleWindow: 'Ein Fenster', twoWindows: 'Zwei Fenster',
     history: 'Sitzungsverlauf', support: 'Projekt unterstützen', settings: 'Einstellungen', lightTheme: 'Helles Design aktivieren', darkTheme: 'Dunkles Design aktivieren', welcomeTitle: 'Willkommen bei PonyWhisper', welcomeDescription: 'Ein kostenloser Assistent für Vorstellungsgespräche und Meetings. Sofortige Hinweise und Erklärungen in Echtzeit.', welcomeTheme: 'Darstellung', welcomeInterfaceLanguage: 'Sprache der Oberfläche', welcomeConversationLanguage: 'Gesprächssprache', welcomeModelsTitle: 'Vor dem Start', welcomeModelsDescription: 'Wähle Modelle und füge API-Schlüssel in den Einstellungen hinzu. Die Schlüssel werden nur lokal gespeichert.', welcomeStart: 'Loslegen', you: 'Du', participant: 'Gesprächspartner', combinedTranscript: 'Gemeinsames Transkript', waitingForSpeech: 'Warte auf Sprache…', startSessionHint: 'Starte eine Sitzung', transcriptPaused: 'Pausiert', briefHint: 'Kurzer Hinweis', detailedHint: 'Ausführliche Erklärung', details: 'Details', waitingSelection: 'Wähle ein Wort im Transkript aus.', pressDetails: 'Wähle „Details“.', explaining: 'Wird erklärt…', retry: 'Erneut versuchen',
@@ -578,6 +710,17 @@ export const copy = {
   },
 
   'pt-BR': {
+    windowAlwaysOnTop: 'Always on top',
+    windowAlwaysOnTopDescription: 'Keep the window above other windows',
+    windowOpacity: 'Window opacity',
+    windowOpacityValue: 'Opacity: {percent}%',
+    windowAppearanceError: 'Could not update the window.',
+
+    localWhisperProvider: "Whisper (local)",
+    localOllamaProvider: "Ollama (local)",
+    localWhisperSetup: "Inicie o serviço Whisper local e carregue o modelo. Não é necessária uma chave de API.",
+    localOllamaSetup: "Inicie o Ollama e instale o modelo selecionado. Não é necessária uma chave de API.",
+    modelCheckLocalOffline: "O serviço local está indisponível. Inicie-o neste computador e verifique o modelo novamente.",
     supportOpenError: "Não foi possível abrir a página de apoio. Tente novamente.",
     startSession: 'Iniciar sessão', pauseSession: 'Pausar sessão', endSession: 'Encerrar sessão', confirmEndSession: 'Encerrar a sessão?', confirmEndSessionDescription: 'A transcrição e as explicações serão removidas da tela. A sessão salva permanecerá no histórico.', cancel: 'Cancelar', confirm: 'Encerrar sessão', confirmSwitchSession: 'Trocar de sessão?', confirmSwitchSessionDescription: 'A gravação atual será encerrada e a sessão selecionada será aberta.', no: 'Não', endAndSwitchSession: 'Sim, encerrar e trocar', sessionIdle: 'Pronto para começar', sessionStarting: 'Iniciando…', sessionActive: 'Em andamento', sessionStopping: 'Encerrando…', sessionPausing: 'Pausando…', sessionSwitching: 'Trocando…', sessionPaused: 'Pausada', singleWindow: 'Uma janela', twoWindows: 'Duas janelas',
     history: 'Histórico de sessões', support: 'Apoiar o projeto', settings: 'Configurações', lightTheme: 'Ativar tema claro', darkTheme: 'Ativar tema escuro', welcomeTitle: 'Boas-vindas ao PonyWhisper', welcomeDescription: 'Um assistente gratuito para entrevistas e reuniões. Dicas e explicações instantâneas em tempo real.', welcomeTheme: 'Aparência', welcomeInterfaceLanguage: 'Idioma da interface', welcomeConversationLanguage: 'Idioma da conversa', welcomeModelsTitle: 'Antes de começar', welcomeModelsDescription: 'Escolha os modelos e adicione as chaves de API nas configurações. As chaves são armazenadas apenas localmente.', welcomeStart: 'Começar', you: 'Você', participant: 'Participante', combinedTranscript: 'Transcrição combinada', waitingForSpeech: 'Aguardando fala…', startSessionHint: 'Inicie uma sessão', transcriptPaused: 'Pausada', briefHint: 'Dica breve', detailedHint: 'Explicação detalhada', details: 'Detalhes', waitingSelection: 'Selecione uma palavra na transcrição.', pressDetails: 'Clique em “Detalhes”.', explaining: 'Explicando…', retry: 'Tentar novamente',
@@ -599,6 +742,17 @@ export const copy = {
   },
 
   es: {
+    windowAlwaysOnTop: 'Always on top',
+    windowAlwaysOnTopDescription: 'Keep the window above other windows',
+    windowOpacity: 'Window opacity',
+    windowOpacityValue: 'Opacity: {percent}%',
+    windowAppearanceError: 'Could not update the window.',
+
+    localWhisperProvider: "Whisper (local)",
+    localOllamaProvider: "Ollama (local)",
+    localWhisperSetup: "Inicia el servicio Whisper local y carga el modelo. No se necesita una clave API.",
+    localOllamaSetup: "Inicia Ollama e instala el modelo seleccionado. No se necesita una clave API.",
+    modelCheckLocalOffline: "El servicio local no está disponible. Inícialo en este equipo y vuelve a comprobar el modelo.",
     supportOpenError: "No se pudo abrir la página de apoyo. Inténtalo de nuevo.",
     startSession: 'Iniciar sesión', pauseSession: 'Pausar sesión', endSession: 'Finalizar sesión', confirmEndSession: '¿Finalizar la sesión?', confirmEndSessionDescription: 'La transcripción y las explicaciones se borrarán de la pantalla. La sesión guardada permanecerá en el historial.', cancel: 'Cancelar', confirm: 'Finalizar sesión', confirmSwitchSession: '¿Cambiar de sesión?', confirmSwitchSessionDescription: 'La grabación actual finalizará y se abrirá la sesión seleccionada.', no: 'No', endAndSwitchSession: 'Sí, finalizar y cambiar', sessionIdle: 'Listo para empezar', sessionStarting: 'Iniciando…', sessionActive: 'En curso', sessionStopping: 'Finalizando…', sessionPausing: 'Pausando…', sessionSwitching: 'Cambiando…', sessionPaused: 'En pausa', singleWindow: 'Una ventana', twoWindows: 'Dos ventanas',
     history: 'Historial de sesiones', support: 'Apoyar el proyecto', settings: 'Ajustes', lightTheme: 'Activar tema claro', darkTheme: 'Activar tema oscuro', welcomeTitle: 'Bienvenido a PonyWhisper', welcomeDescription: 'Un asistente gratuito para entrevistas y reuniones. Sugerencias y explicaciones al instante, en tiempo real.', welcomeTheme: 'Apariencia', welcomeInterfaceLanguage: 'Idioma de la interfaz', welcomeConversationLanguage: 'Idioma de la conversación', welcomeModelsTitle: 'Antes de empezar', welcomeModelsDescription: 'Selecciona los modelos y añade las claves API en Ajustes. Las claves solo se guardan localmente.', welcomeStart: 'Empezar', you: 'Tú', participant: 'Participante', combinedTranscript: 'Transcripción combinada', waitingForSpeech: 'Esperando voz…', startSessionHint: 'Inicia una sesión', transcriptPaused: 'En pausa', briefHint: 'Sugerencia breve', detailedHint: 'Explicación detallada', details: 'Detalles', waitingSelection: 'Selecciona una palabra de la transcripción.', pressDetails: 'Pulsa «Detalles».', explaining: 'Explicando…', retry: 'Reintentar',
@@ -620,6 +774,17 @@ export const copy = {
   },
 
   'zh-CN': {
+    windowAlwaysOnTop: 'Always on top',
+    windowAlwaysOnTopDescription: 'Keep the window above other windows',
+    windowOpacity: 'Window opacity',
+    windowOpacityValue: 'Opacity: {percent}%',
+    windowAppearanceError: 'Could not update the window.',
+
+    localWhisperProvider: "Whisper（本地）",
+    localOllamaProvider: "Ollama（本地）",
+    localWhisperSetup: "启动本地 Whisper 服务并加载模型，无需 API 密钥。",
+    localOllamaSetup: "启动 Ollama 并安装所选模型，无需 API 密钥。",
+    modelCheckLocalOffline: "本地服务不可用。请在此计算机上启动服务，然后重新检查模型。",
     supportOpenError: "无法打开支持页面，请重试。",
     startSession: '开始会话', pauseSession: '暂停会话', endSession: '结束会话', confirmEndSession: '结束会话？', confirmEndSessionDescription: '屏幕上的转录和解释将被清除。已保存的会话仍会保留在历史记录中。', cancel: '取消', confirm: '结束会话', confirmSwitchSession: '切换会话？', confirmSwitchSessionDescription: '当前录音将结束，然后打开所选会话。', no: '否', endAndSwitchSession: '是，结束并切换', sessionIdle: '准备就绪', sessionStarting: '正在开始…', sessionActive: '进行中', sessionStopping: '正在停止…', sessionPausing: '正在暂停…', sessionSwitching: '正在切换…', sessionPaused: '已暂停', singleWindow: '单窗口', twoWindows: '双窗口',
     history: '会话历史', support: '支持项目', settings: '设置', lightTheme: '启用浅色主题', darkTheme: '启用深色主题',
@@ -643,6 +808,17 @@ export const copy = {
   },
 
   Russian: {
+    windowAlwaysOnTop: 'Поверх окон',
+    windowAlwaysOnTopDescription: 'Закрепить окно поверх остальных',
+    windowOpacity: 'Прозрачность окна',
+    windowOpacityValue: 'Непрозрачность: {percent}%',
+    windowAppearanceError: 'Не удалось изменить параметры окна.',
+
+    localWhisperProvider: "Whisper (локально)",
+    localOllamaProvider: "Ollama (локально)",
+    localWhisperSetup: "Запустите локальный сервис Whisper и загрузите модель. API-ключ не нужен.",
+    localOllamaSetup: "Запустите Ollama и установите выбранную модель. API-ключ не нужен.",
+    modelCheckLocalOffline: "Локальный сервис недоступен. Запустите его на этом компьютере и повторите проверку модели.",
     supportOpenError: "Не удалось открыть страницу поддержки. Попробуйте ещё раз.",
     ...baseCopy.Russian,
     confirmStopSessionTitle: 'Остановить сессию?',
@@ -762,6 +938,17 @@ export const copy = {
     sttConnectionRestored: 'Подключено'
   },
   English: {
+    windowAlwaysOnTop: 'Always on top',
+    windowAlwaysOnTopDescription: 'Keep the window above other windows',
+    windowOpacity: 'Window opacity',
+    windowOpacityValue: 'Opacity: {percent}%',
+    windowAppearanceError: 'Could not update the window.',
+
+    localWhisperProvider: "Whisper (local)",
+    localOllamaProvider: "Ollama (local)",
+    localWhisperSetup: "Start the local Whisper service and load its model. No API key is needed.",
+    localOllamaSetup: "Start Ollama and install the selected model. No API key is needed.",
+    modelCheckLocalOffline: "The local service is unavailable. Start it on this computer and check the model again.",
     supportOpenError: "Could not open the support page. Please try again.",
     ...baseCopy.English,
     // Keep the English help text semantically aligned with Russian, which is the

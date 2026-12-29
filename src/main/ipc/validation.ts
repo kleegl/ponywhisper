@@ -24,6 +24,7 @@ export function isValidExplanationRequest(value: unknown): value is ExplanationR
   return typeof value.anchor === 'string' && value.anchor.length > 0 && value.anchor.length <= 256
     && typeof value.wordIndex === 'number' && Number.isInteger(value.wordIndex) && value.wordIndex >= 0
     && typeof value.transcriptText === 'string' && value.transcriptText.length > 0 && value.transcriptText.length <= MAX_EXPLANATION_CHARACTERS
+    && (value.selectedText === undefined || (typeof value.selectedText === 'string' && value.selectedText.trim().length > 0 && value.selectedText.length <= 2_000 && value.transcriptText.includes(value.selectedText)))
 }
 
 export function isValidDetailedAnswer(value: unknown): value is string {
@@ -42,6 +43,8 @@ export function isAppSettings(value: unknown): value is AppSettings {
   const settings = value as Record<string, unknown>
   const models = settings.aimodels
   return typeof settings.onboardingCompleted === 'boolean'
+    && typeof settings.windowAlwaysOnTop === 'boolean'
+    && typeof settings.windowOpacity === 'number' && Number.isFinite(settings.windowOpacity) && settings.windowOpacity >= 0.35 && settings.windowOpacity <= 1
     && (settings.interfaceLanguage === 'Russian' || settings.interfaceLanguage === 'English' || settings.interfaceLanguage === 'zh-CN' || settings.interfaceLanguage === 'es' || settings.interfaceLanguage === 'pt-BR' || settings.interfaceLanguage === 'de' || settings.interfaceLanguage === 'ja' || settings.interfaceLanguage === 'tr' || settings.interfaceLanguage === 'th' || settings.interfaceLanguage === 'vi' || settings.interfaceLanguage === 'id' || settings.interfaceLanguage === 'fr' || settings.interfaceLanguage === 'it' || settings.interfaceLanguage === 'pl' || settings.interfaceLanguage === 'ro' || settings.interfaceLanguage === 'nl' || settings.interfaceLanguage === 'ko')
     && typeof settings.conversationLanguage === 'string' && typeof settings.topic === 'string'
     && typeof settings.briefStyle === 'string' && typeof settings.detailedStyle === 'string'

@@ -1,4 +1,4 @@
-import { FileText, Heart, Lightbulb, ListVideo, MessagesSquare, MessageSquare, SlidersHorizontal, Wifi, WifiOff, type LucideIcon } from 'lucide-react'
+import { FileText, Heart, Lightbulb, ListVideo, MessagesSquare, MessageSquare, Pin, SlidersHorizontal, Wifi, WifiOff, type LucideIcon } from 'lucide-react'
 import { type ReactElement, useEffect, useMemo, useState } from 'react'
 import type { AppSettings, ExplanationErrorCode } from '../../../shared/contracts'
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '../components/ui/resizable'
@@ -32,6 +32,7 @@ export function App(): ReactElement {
   const [dialog, setDialog] = useState<'settings' | null>(null)
   const [settingsSection, setSettingsSection] = useState<'general' | 'models'>('general')
   const [savedSettings, setSavedSettings] = useState<AppSettings | undefined>()
+  const [windowAppearance, setWindowAppearance] = useState<{ alwaysOnTop: boolean; opacity: number } | null>(null)
   const [modelReadinessRevision, setModelReadinessRevision] = useState(0)
   const [selectedWord, setSelectedWord] = useState<TranscriptWordSelection | null>(null)
   const [welcomeOpen, setWelcomeOpen] = useState(welcomePreviewEnabled)
@@ -51,6 +52,7 @@ export function App(): ReactElement {
   const session = useSessionController(() => { setSelectedWord(null); explanation.clear() })
   const { audio } = session
   const appSettings = savedSettings ?? audio.bootstrap?.settings
+  const appearance = windowAppearance ?? { alwaysOnTop: appSettings?.windowAlwaysOnTop ?? false, opacity: appSettings?.windowOpacity ?? 1 }
   const language = (appSettings?.interfaceLanguage ?? 'English') as InterfaceLanguage
   const t = copy[language]
   const demo = useMemo(() => screenshotTranscript(language), [language])
@@ -64,6 +66,14 @@ export function App(): ReactElement {
   const openSettings = (section: 'general' | 'models' = 'general'): void => { setSettingsSection(section); setDialog('settings') }
   const openSupport = async (): Promise<void> => {
     try { if (!await client.app.openSupport()) toast.error(t.supportOpenError) } catch { toast.error(t.supportOpenError) }
+  }
+  const changeWindowAppearance = async (next: { alwaysOnTop: boolean; opacity: number }): Promise<void> => {
+    if (!appSettings) return
+    try {
+      await client.app.setWindowAppearance(next)
+      setWindowAppearance(next)
+      setSavedSettings((current) => ({ ...(current ?? appSettings), windowAlwaysOnTop: next.alwaysOnTop, windowOpacity: next.opacity }))
+    } catch { toast.error(t.windowAppearanceError) }
   }
   const selectWord = (selection: TranscriptWordSelection | null): void => { setSelectedWord(selection); if (selection) void explanation.explain(selection); else explanation.clear() }
   const transcriptEmptyLabel = audio.sessionState === 'idle' ? t.startSessionHint : audio.sessionState === 'paused' ? t.transcriptPaused : t.waitingForSpeech
@@ -93,7 +103,7 @@ export function App(): ReactElement {
     <header className="card-header-surface z-30 flex h-14 shrink-0 items-center border-b border-ui-border px-5 py-2 sm:px-8"><div className="mx-auto grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
       <SessionControls copy={t} state={screenshotDemo ? demoState : audio.sessionState} readiness={screenshotDemo ? 'ready' : modelReadiness} onPlay={() => screenshotDemo ? setDemoState('active') : void audio.playSession()} onPause={() => screenshotDemo ? setDemoState('paused') : void audio.pauseSession().catch(() => {})} onRequestStop={() => screenshotDemo ? setDemoState('idle') : session.requestStopConfirmation()} onOpenModels={() => openSettings('models')} />
       <div className="flex items-center overflow-hidden rounded-lg border border-ui-border bg-ui-control divide-x divide-ui-border"><ModeButton active={transcriptMode === 'combined'} onClick={() => setTranscriptMode('combined')} Icon={MessageSquare}>{t.singleWindow}</ModeButton><ModeButton active={transcriptMode === 'separate'} onClick={() => setTranscriptMode('separate')} Icon={MessagesSquare}>{t.twoWindows}</ModeButton></div>
-      <div className="flex justify-self-end items-center gap-1"><IconButton label={t.history} onClick={() => void session.openHistory()} Icon={ListVideo} /><IconButton label={t.settings} onClick={() => openSettings()} Icon={SlidersHorizontal} hasNotification={hasAvailableUpdate(updateStatus)} /><span aria-hidden="true" className="mx-1 h-5 w-px bg-ui-border" /><IconButton label={t.support} onClick={() => void openSupport()} Icon={Heart} iconClassName="text-ui-text group-hover:fill-current group-hover:text-ui-danger" /></div>
+      <div className="flex justify-self-end items-center gap-1"><button type="button" aria-label={t.windowAlwaysOnTopDescription} title={t.windowAlwaysOnTopDescription} aria-pressed={appearance.alwaysOnTop} onClick={() => void changeWindowAppearance({ ...appearance, alwaysOnTop: !appearance.alwaysOnTop })} className="ui-icon-button grid size-8 place-items-center rounded-lg"><Pin className={`size-4 ${appearance.alwaysOnTop ? 'fill-current' : ''}`} aria-hidden="true" /></button><label className="flex items-center gap-1 text-xs text-ui-text-secondary"><span className="sr-only">{t.windowOpacity}</span><input type="range" min="35" max="100" step="5" value={Math.round(appearance.opacity * 100)} aria-label={t.windowOpacity} aria-valuetext={t.windowOpacityValue.replace('{percent}', String(Math.round(appearance.opacity * 100)))} title={t.windowOpacityValue.replace('{percent}', String(Math.round(appearance.opacity * 100)))} onChange={(event) => void changeWindowAppearance({ ...appearance, opacity: Number(event.target.value) / 100 })} className="w-20" /></label><IconButton label={t.history} onClick={() => void session.openHistory()} Icon={ListVideo} /><IconButton label={t.settings} onClick={() => openSettings()} Icon={SlidersHorizontal} hasNotification={hasAvailableUpdate(updateStatus)} /><span aria-hidden="true" className="mx-1 h-5 w-px bg-ui-border" /><IconButton label={t.support} onClick={() => void openSupport()} Icon={Heart} iconClassName="text-ui-text group-hover:fill-current group-hover:text-ui-danger" /></div>
     </div></header>
     <div className="relative z-10 flex min-h-0 flex-1 flex-col px-5 py-3 sm:px-8"><ResizablePanelGroup orientation="vertical" className="min-h-0 flex-1" aria-label={t.combinedTranscripts}><ResizablePanel defaultSize="60%" minSize="25%" style={{ overflow: 'visible' }}><TranscriptWorkspace channelEnabled={screenshotDemo ? demoChannels : audio.channelEnabled} mode={transcriptMode} meters={screenshotDemo ? [{ source: 'microphone', state: demoState === 'active' && demoChannels.microphone ? 'capturing' : 'idle', level: demoLevel }, { source: 'system', state: demoState === 'active' && demoChannels.system ? 'capturing' : 'idle', level: demoLevel * 0.7 }] : audio.meters} timeline={screenshotDemo ? demo.timeline : audio.timeline} transcripts={screenshotDemo ? demo.transcripts : audio.transcripts} interimSequences={audio.interimSequences} onToggleChannel={screenshotDemo ? async (source) => setDemoChannels((current) => ({ ...current, [source]: !current[source] })) : audio.toggleChannel} selectedWord={selectedWord} onWordSelect={selectWord} emptyLabel={transcriptEmptyLabel} copy={t} /></ResizablePanel><ResizableHandle /><ResizablePanel defaultSize="17%" minSize="8%" style={{ overflow: 'visible' }}><ExplanationPanel title={t.briefHint} actionLabel={t.details} Icon={Lightbulb} answer={explanation.brief.answer} error={briefError} loading={explanation.brief.loading} emptyLabel={explanation.brief.loading ? t.explaining : t.waitingSelection} onAction={() => void explanation.explainDetailed()} retryLabel={t.retry} onRetry={explanation.brief.error === 'ai.highDemand' ? () => void explanation.retryBrief() : undefined} /></ResizablePanel><ResizableHandle /><ResizablePanel defaultSize="23%" minSize="12%" style={{ overflow: 'visible' }}><ExplanationPanel title={t.detailedHint} Icon={FileText} answer={explanation.detailed.answer} error={detailedError} loading={explanation.detailed.loading} emptyLabel={explanation.detailed.loading ? t.explaining : t.pressDetails} retryLabel={t.retry} onRetry={explanation.detailed.error === 'ai.highDemand' ? () => void explanation.retryDetailed() : undefined} /></ResizablePanel></ResizablePanelGroup><ConnectionStatusBanner status={audio.connectionNotice} copy={t} />{audio.error ? <p className="mt-3 rounded-xl border border-ui-danger/60 bg-ui-danger/10 px-4 py-3 text-sm text-ui-danger">{audio.error}</p> : null}</div>
     <SettingsDialog open={dialog === 'settings'} onOpenChange={(open) => !open && setDialog(null)} copy={t} settings={appSettings} themeMode={themeMode} onThemeModeChange={setThemeMode} initialSection={settingsSection} onSettingsSaved={(next) => { setSavedSettings(next); audio.updateSettings(next) }} onKeysChanged={() => setModelReadinessRevision((value) => value + 1)} settingsLocked={audio.sessionState !== 'idle' && audio.sessionState !== 'paused'} updateStatus={updateStatus} updateInstallBlocked={audio.sessionState !== 'idle'} />

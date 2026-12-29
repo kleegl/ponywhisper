@@ -12,6 +12,11 @@ requirements and the project operator’s details still require release review.
 - When a user requests an explanation, the selected AI provider receives the
   relevant transcript context, selected word and configured prompt settings;
   previous answers may also be included according to the settings.
+- The optional local Whisper and Ollama providers receive that audio/context
+  through HTTP loopback on the same machine, without API keys or cloud fallback.
+  Whisper holds PCM in memory; downloaded model files are cached separately.
+  Initial dependency/model downloads use the network. The documented Ollama
+  preset uses local weights. See [setup and limitations](LOCAL-MODELS.md).
 - The app does not save raw audio locally. When session saving is enabled, final
   transcript segments and explanations are stored in a SQLite database in the
   application's user-data directory. Configured session retention is applied

@@ -14,6 +14,10 @@ import { SonioxRealtimeManager } from './stt/soniox-realtime'
 import { OpenAiRealtimeManager } from './stt/openai-realtime'
 import { DeepgramRealtimeManager } from './stt/deepgram-realtime'
 import { GeminiLiveTranscribeManager } from './stt/gemini-live-transcribe'
+import { LocalWhisperManager } from './stt/local-whisper'
+import { resolveLocalWhisperProfile, resolveOllamaProfile } from './config/local-models'
+import { checkWhisperModel } from './models/local-model-check'
+import { checkOllamaModel } from './ai/ollama'
 import { SessionStore, type LocalSession } from './storage/session-store'
 import { assertAudioSource, assertSampleRate, assertSessionId, isAppSettings, isValidDetailedAnswer, isValidExplanationRequest, isValidPcm } from './ipc/validation'
 import { apiKeyCheckRequest, classifyModelCheckResponse, modelCheckRequest } from './models/model-check'
@@ -36,6 +40,7 @@ let soniox: SonioxRealtimeManager | undefined
 let openAiRealtime: OpenAiRealtimeManager | undefined
 let deepgram: DeepgramRealtimeManager | undefined
 let geminiLiveTranscribe: GeminiLiveTranscribeManager | undefined
+let localWhisper: LocalWhisperManager | undefined
 let sessionStore: SessionStore | undefined
 let activeSession: LocalSession | undefined
 const activeAudioSources = new Set<AudioSource>()
@@ -91,6 +96,7 @@ function loadRuntimeConfiguration(): { settings: AppSettings; pipeline: PcmPipel
       openAiRealtime?.push(source, frame, format)
       deepgram?.push(source, frame, format)
       geminiLiveTranscribe?.push(source, frame, format)
+      localWhisper?.push(source, frame, format)
     })
   }
 }
@@ -119,6 +125,12 @@ async function explanationResponse(action: () => Promise<import('../shared/contr
 
 function startStt(source: AudioSource): void {
   try {
+    const whisperProfile = resolveLocalWhisperProfile(modelsCatalog, settings)
+    if (whisperProfile) {
+      localWhisper ??= new LocalWhisperManager(whisperProfile, settings.conversationLanguage, { onStatus: emitSttStatus, onTranscript: emitTranscript })
+      localWhisper.start(source)
+      return
+    }
     const geminiProfile = resolveGeminiLiveTranscribeProfile(modelsCatalog, settings)
     if (geminiProfile) {
       if (!geminiLiveTranscribe) {
@@ -164,7 +176,7 @@ function startStt(source: AudioSource): void {
     }
     soniox.start(source)
   } catch (error) {
-    emitSttStatus({ source, provider: 'soniox', state: 'error' })
+    emitSttStatus({ source, provider: settings.aimodels.stt.modelId.startsWith('whisper.') ? 'whisper' : 'soniox', state: 'error' })
   }
 }
 
@@ -206,6 +218,7 @@ function createWindow(): void {
       sandbox: true
     }
   })
+  applyWindowAppearance(window, settings)
   window.once('closed', () => { void captureService.stop('system') })
   window.once('ready-to-show', () => window.show())
 
@@ -216,19 +229,31 @@ function createWindow(): void {
   }
 }
 
+function applyWindowAppearance(window: BrowserWindow, appearance: Pick<AppSettings, 'windowAlwaysOnTop' | 'windowOpacity'>): void {
+  window.setAlwaysOnTop(appearance.windowAlwaysOnTop)
+  window.setOpacity(appearance.windowOpacity)
+}
+
 function listModels(kind: ModelKind): ModelOption[] {
   if (!modelsCatalog) return []
   return Object.entries(modelsCatalog.providers).flatMap(([providerId, provider]) => {
     if (!provider || typeof provider !== 'object' || Array.isArray(provider)) return []
     const group = (provider as Record<string, unknown>)[kind]
     if (!group || typeof group !== 'object' || Array.isArray(group)) return []
-    return Object.keys(group as Record<string, unknown>).map((id) => ({ id: `${providerId}.${id}`, label: id, provider: providerId, kind }))
+    return Object.keys(group as Record<string, unknown>).map((id) => ({ id: `${providerId}.${id}`, label: id, provider: providerId, kind, ...((provider as Record<string, unknown>).local === true ? { local: true } : {}) }))
   })
 }
 
 async function checkModel(kind: ModelKind, modelId: string): Promise<ModelCheckResult> {
   const option = listModels(kind).find((item) => item.id === modelId)
   if (!option) return { state: 'unavailable' }
+  if (option.local) {
+    const selected = { ...settings, aimodels: { ...settings.aimodels, [kind]: { modelId, modeId: 'default' } } }
+    const whisperProfile = kind === 'stt' ? resolveLocalWhisperProfile(modelsCatalog, selected) : undefined
+    if (whisperProfile) return checkWhisperModel(whisperProfile)
+    const ollamaProfile = kind === 'base' ? resolveOllamaProfile(modelsCatalog, selected) : undefined
+    return ollamaProfile ? checkOllamaModel(ollamaProfile) : { state: 'unavailable' }
+  }
   const provider = modelsCatalog?.providers[option.provider]
   const keyRef = provider && typeof provider === 'object' && !Array.isArray(provider) ? (provider as Record<string, unknown>).keyRef : undefined
   const key = typeof keyRef === 'string' ? loadKeys(userConfigDirectory)[keyRef] : undefined
@@ -297,14 +322,26 @@ function registerIpc(): void {
     settings,
     meters: captureService.getAll()
   }) satisfies Awaited<ReturnType<PonyWhisperApi['app']['bootstrap']>>)
+  ipcMain.handle('app:set-window-appearance', (event, appearance: unknown) => {
+    if (!appearance || typeof appearance !== 'object' || Array.isArray(appearance)) throw new Error('Invalid window appearance.')
+    const value = appearance as Record<string, unknown>
+    if (typeof value.alwaysOnTop !== 'boolean' || typeof value.opacity !== 'number' || !Number.isFinite(value.opacity) || value.opacity < 0.35 || value.opacity > 1) throw new Error('Invalid window appearance.')
+    const window = BrowserWindow.fromWebContents(event.sender)
+    if (!window) throw new Error('Window unavailable.')
+    const next = { ...settings, windowAlwaysOnTop: value.alwaysOnTop, windowOpacity: value.opacity }
+    writeFileSync(join(userConfigDirectory, 'settings.json'), `${JSON.stringify(next, null, 2)}\n`, 'utf8')
+    settings = next
+    applyWindowAppearance(window, next)
+  })
   ipcMain.handle('app:save-settings', (_event, next: unknown) => {
     if (!isAppSettings(next)) throw new Error('Invalid settings payload.')
     if (activeAudioSources.size > 0) throw new Error('Нельзя менять настройки во время записи.')
-    settings = next
+    settings = { ...next, windowAlwaysOnTop: settings.windowAlwaysOnTop, windowOpacity: settings.windowOpacity }
+    for (const window of BrowserWindow.getAllWindows()) applyWindowAppearance(window, settings)
     // A paused session has no active streams. Recreate their managers before
     // resume so its newly saved model, language, and key configuration applies.
-    soniox = undefined; openAiRealtime = undefined; deepgram = undefined; geminiLiveTranscribe = undefined
-    pcmPipeline = new PcmPipeline(settings, resolveSttFormat(modelsCatalog, settings), (source, frame, format) => { soniox?.push(source, frame, format); openAiRealtime?.push(source, frame, format); deepgram?.push(source, frame, format); geminiLiveTranscribe?.push(source, frame, format) })
+    soniox = undefined; openAiRealtime = undefined; deepgram = undefined; geminiLiveTranscribe = undefined; localWhisper = undefined
+    pcmPipeline = new PcmPipeline(settings, resolveSttFormat(modelsCatalog, settings), (source, frame, format) => { soniox?.push(source, frame, format); openAiRealtime?.push(source, frame, format); deepgram?.push(source, frame, format); geminiLiveTranscribe?.push(source, frame, format); localWhisper?.push(source, frame, format) })
     sessionStore?.applyRetention(settings.sessionRetentionDays)
     writeFileSync(join(userConfigDirectory, 'settings.json'), `${JSON.stringify(settings, null, 2)}\n`, 'utf8')
     return settings
@@ -352,6 +389,7 @@ function registerIpc(): void {
     openAiRealtime?.stop(source)
     deepgram?.stop(source)
     await geminiLiveTranscribe?.stop(source)
+    await localWhisper?.stop(source)
     stopSourceForSession(source)
     return pcmPipeline.stop(source)
   })

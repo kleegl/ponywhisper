@@ -1,0 +1,3 @@
+# Python 3.11. CPU works without CUDA; GPU requires CUDA 12 cuBLAS and cuDNN 9.
+faster-whisper==1.2.1
+numpy==2.2.6

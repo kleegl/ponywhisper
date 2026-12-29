@@ -1,13 +1,13 @@
 # PonyWhisper privacy notice
 
-This notice describes the desktop app as implemented on 17 December 2026. Provider terms and app behavior may change.
+This notice describes the desktop app as implemented on 25 December 2026. Provider terms and app behavior may change.
 Questions about PonyWhisper privacy: [admin@ponywhisper.com](mailto:admin@ponywhisper.com).
 Do not send API keys, recordings, or other sensitive material by email.
 
 ## How PonyWhisper works
 
 PonyWhisper runs on your device. You choose the transcription and explanation
-providers and supply your own API keys. During a session, the app sends the
+providers and supply API keys for cloud providers. During a session, the app sends the
 active microphone and system-audio streams directly to your selected
 transcription provider. System audio can include any sound played by the
 computer, including other participants' voices. PonyWhisper does not request
@@ -19,6 +19,13 @@ brief answers to your chosen explanation provider. A detailed explanation is
 requested using the preceding brief answer. Providers return transcripts or
 answers to the app. The provider receiving audio can differ from the one
 receiving text.
+
+If you select local Whisper and Ollama, the audio and explanation context are
+sent only to the loopback services on your computer, without API keys or an
+automatic cloud fallback. Installing dependencies and downloading model weights
+requires network access initially. The documented Ollama preset uses local
+weights; do not replace it with a cloud-backed alias. Local services and model
+caches are managed separately from the app. See [local setup](LOCAL-MODELS.md).
 
 The app uses your keys to contact providers directly; it does not send these
 requests through a PonyWhisper-operated backend. Provider connection checks

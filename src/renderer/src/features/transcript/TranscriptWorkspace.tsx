@@ -29,6 +29,29 @@ export type TranscriptWordSelection = {
   startOffset: number
   endOffset: number
   transcriptText: string
+  selectedText?: string
+}
+
+/** Use the DOM range to locate the exact occurrence, even when a phrase repeats. */
+export function selectedTranscriptRange(element: HTMLElement, transcript: TranscriptUpdate, selection: Selection | null): TranscriptWordSelection | null {
+  if (!selection || selection.isCollapsed || selection.rangeCount === 0) return null
+  const range = selection.getRangeAt(0)
+  if (!element.contains(range.startContainer) || !element.contains(range.endContainer)) return null
+  const prefix = range.cloneRange()
+  prefix.selectNodeContents(element)
+  prefix.setEnd(range.startContainer, range.startOffset)
+  const start = prefix.toString().length
+  const selected = range.toString()
+  const end = start + selected.length
+  if (end > transcript.finalText.length || selected.length > 2000) return null
+  const trimStart = selected.length - selected.trimStart().length
+  const selectedText = selected.trim()
+  if (selectedText.split(/\s+/u).length < 2) return null
+  const startOffset = start + trimStart
+  if (transcript.finalText.slice(startOffset, startOffset + selectedText.length) !== selectedText) return null
+  const word = selectedText.match(/[\p{L}\p{N}]+/u)?.[0]
+  if (!word) return null
+  return { source: transcript.source, word, wordIndex: countWords(transcript.finalText.slice(0, startOffset)), startOffset, endOffset: startOffset + selectedText.length, transcriptText: transcript.finalText, selectedText }
 }
 
 export function TranscriptWorkspace({ channelEnabled, mode, meters, transcripts, timeline, interimSequences, onToggleChannel, selectedWord, onWordSelect, emptyLabel, copy }: Props): ReactElement {
@@ -78,9 +101,32 @@ function mergeContinuousSegments(segments: TranscriptSegment[]): TranscriptSegme
 
 export type CombinedEntry = { source: AudioSource; text: string; characterOffset: number; separateFromPrevious: boolean; sequence: number }
 
+export function selectedCombinedRange(element: HTMLElement, selection: Selection | null, characterMap: Array<{ source: AudioSource; sourceOffset: number } | null>, transcripts: Record<AudioSource, TranscriptUpdate>): TranscriptWordSelection | null {
+  if (!selection || selection.isCollapsed || selection.rangeCount === 0) return null
+  const range = selection.getRangeAt(0)
+  if (!element.contains(range.startContainer) || !element.contains(range.endContainer)) return null
+  const prefix = range.cloneRange()
+  prefix.selectNodeContents(element)
+  prefix.setEnd(range.startContainer, range.startOffset)
+  const start = prefix.toString().length
+  const end = start + range.toString().length
+  const mapped = characterMap.slice(start, end).filter((entry): entry is { source: AudioSource; sourceOffset: number } => entry !== null)
+  const first = mapped[0]
+  const last = mapped.at(-1)
+  if (!first || !last || mapped.length > 2000 || mapped.some((entry, index) => entry.source !== first.source || entry.sourceOffset !== first.sourceOffset + index)) return null
+  const transcriptText = transcripts[first.source].finalText
+  if (last.sourceOffset >= transcriptText.length) return null
+  const selectedText = transcriptText.slice(first.sourceOffset, last.sourceOffset + 1).trim()
+  if (selectedText.split(/\s+/u).length < 2) return null
+  const word = selectedText.match(/[\p{L}\p{N}]+/u)?.[0]
+  if (!word) return null
+  return { source: first.source, word, wordIndex: countWords(transcriptText.slice(0, first.sourceOffset)), startOffset: first.sourceOffset, endOffset: last.sourceOffset + 1, transcriptText, selectedText }
+}
+
 /** Builds selectable words from the complete visible timeline, not individual STT messages. */
 function CombinedTranscriptText({ timeline, transcripts, interimSequences, selectedWord, onWordSelect, onWordHoverChange, empty }: { timeline: TranscriptSegment[]; transcripts: Record<AudioSource, TranscriptUpdate>; interimSequences: Record<AudioSource, number | null>; selectedWord: Props['selectedWord']; onWordSelect: Props['onWordSelect']; onWordHoverChange: (active: boolean) => void; empty: string }): ReactElement {
   const [hoveredStart, setHoveredStart] = useState<number | null>(null)
+  const suppressClick = useRef(false)
   const entries = combinedEntries(timeline, transcripts, interimSequences)
   if (entries.length === 0) return <p className="text-sm leading-5 text-ui-text-muted italic">{empty}</p>
 
@@ -111,12 +157,12 @@ function CombinedTranscriptText({ timeline, transcripts, interimSequences, selec
       const pinned = selectedWord?.source === source && selectedWord.startOffset === startOffset && selectedWord.endOffset === endOffset && selectedWord.word === word
       const highlighted = pinned || hoveredStart === start
       const select = (): void => onWordSelect?.(pinned ? null : { source, word, wordIndex, startOffset, endOffset, transcriptText })
-      children.push(<span key={`word-${source}-${startOffset}-${endOffset}`} role="button" tabIndex={0} aria-pressed={pinned} onMouseEnter={() => { setHoveredStart(start); onWordHoverChange(true) }} onMouseLeave={() => { setHoveredStart(null); onWordHoverChange(false) }} onClick={select} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select() } }} className={`inline-block cursor-pointer rounded-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ui-focus ${highlighted ? 'bg-ui-control-active text-ui-text shadow-[0_0_0_3px_rgb(128_128_128/18%)]' : ''}`}>{word}</span>)
+      children.push(<span key={`word-${source}-${startOffset}-${endOffset}`} role="button" tabIndex={0} aria-pressed={pinned} onMouseEnter={() => { setHoveredStart(start); onWordHoverChange(true) }} onMouseLeave={() => { setHoveredStart(null); onWordHoverChange(false) }} onClick={() => { if (window.getSelection()?.isCollapsed !== false) select() }} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select() } }} className={`cursor-text rounded-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ui-focus ${highlighted ? 'bg-ui-control-active text-ui-text shadow-[0_0_0_3px_rgb(128_128_128/18%)]' : ''}`}>{word}</span>)
     }
     cursor = start + word.length
   }
   if (cursor < text.length) children.push(<span key={`text-${cursor}`}>{text.slice(cursor)}</span>)
-  return <p className="text-sm leading-5 text-ui-text-secondary">{children}</p>
+  return <p onMouseUp={(event) => { const selected = selectedCombinedRange(event.currentTarget, window.getSelection(), characterMap, transcripts); if (selected) { suppressClick.current = true; onWordSelect?.(selected) } }} onClickCapture={(event) => { if (suppressClick.current) { suppressClick.current = false; event.stopPropagation() } }} className="select-text text-sm leading-5 text-ui-text-secondary">{children}</p>
 }
 
 export function combinedEntries(timeline: TranscriptSegment[], transcripts: Record<AudioSource, TranscriptUpdate>, interimSequences: Record<AudioSource, number | null>): CombinedEntry[] {
@@ -170,6 +216,7 @@ function TranscriptScroller({ children, contentKey, scrollLabel, pauseAutoScroll
 }
 function TranscriptText({ transcript, empty, selectedWord, onWordSelect, onWordHoverChange, inline = false, wordOffset = 0, characterOffset = 0, contextTranscriptText }: { transcript: TranscriptUpdate; empty: string; selectedWord: Props['selectedWord']; onWordSelect?: Props['onWordSelect']; onWordHoverChange: (active: boolean) => void; inline?: boolean; wordOffset?: number; characterOffset?: number; contextTranscriptText?: string }): ReactElement {
   const [hoveredWord, setHoveredWord] = useState<number | null>(null)
+  const suppressClick = useRef(false)
   if (!transcript.finalText && !transcript.interimText) return inline ? <></> : <p className="text-sm leading-5 text-ui-text-muted italic">{empty}</p>
   const finalParts = transcript.finalText.split(/(\s+|[^\p{L}\p{N}]+)/u)
   const interimParts = transcript.interimText.split(/(\s+|[^\p{L}\p{N}]+)/u)
@@ -187,13 +234,13 @@ function TranscriptText({ transcript, empty, selectedWord, onWordSelect, onWordH
       const pinned = selectedWord?.source === transcript.source && selectedWord.startOffset === startOffset && selectedWord.endOffset === endOffset && selectedWord.word === part
       const highlighted = pinned || hoveredWord === startOffset
       const select = (): void => onWordSelect?.(pinned ? null : { source: transcript.source, word: part, wordIndex, startOffset, endOffset, transcriptText })
-      return <span key={`${kind}-${startOffset}-${endOffset}`} role="button" tabIndex={0} aria-pressed={pinned} onMouseEnter={() => { setHoveredWord(startOffset); onWordHoverChange(true) }} onMouseLeave={() => { setHoveredWord(null); onWordHoverChange(false) }} onClick={select} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select() } }} className={`inline-block cursor-pointer rounded-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ui-focus ${highlighted ? 'bg-ui-control-active text-ui-text shadow-[0_0_0_3px_rgb(128_128_128/18%)]' : ''}`}>{part}</span>
+      return <span key={`${kind}-${startOffset}-${endOffset}`} role="button" tabIndex={0} aria-pressed={pinned} onMouseEnter={() => { setHoveredWord(startOffset); onWordHoverChange(true) }} onMouseLeave={() => { setHoveredWord(null); onWordHoverChange(false) }} onClick={() => { if (window.getSelection()?.isCollapsed !== false) select() }} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select() } }} className={`cursor-text rounded-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ui-focus ${highlighted ? 'bg-ui-control-active text-ui-text shadow-[0_0_0_3px_rgb(128_128_128/18%)]' : ''}`}>{part}</span>
     })
   }
 
   const wordOffsetWithinText = wordOffset
   const content = <>{renderParts(finalParts, 0, characterOffset, 'final')}{renderParts(interimParts, finalWordCount, characterOffset + transcript.finalText.length, 'interim')}</>
-  return inline ? <span>{content}</span> : <p className="text-sm leading-5 text-ui-text-secondary">{content}</p>
+  return inline ? <span>{content}</span> : <p onMouseUp={(event) => { const selected = selectedTranscriptRange(event.currentTarget, transcript, window.getSelection()); if (selected) { suppressClick.current = true; onWordSelect?.(selected) } }} onClickCapture={(event) => { if (suppressClick.current) { suppressClick.current = false; event.stopPropagation() } }} className="select-text text-sm leading-5 text-ui-text-secondary">{content}</p>
 }
 
 function countWords(value: string | string[]): number {

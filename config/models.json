@@ -1,6 +1,38 @@
 {
   "schemaVersion": 1,
   "providers": {
+    "whisper": {
+      "local": true,
+      "stt": {
+        "small": {
+          "adapter": "local-whisper-v1",
+          "endpoint": "http://127.0.0.1:8178",
+          "apiModel": "small",
+          "defaultModeId": "default",
+          "capture": {
+            "targetSampleRateHz": 16000,
+            "channels": 1,
+            "targetEncoding": "pcm_s16le",
+            "chunkMs": 100
+          },
+          "modes": { "default": {} }
+        }
+      },
+      "base": {}
+    },
+    "ollama": {
+      "local": true,
+      "stt": {},
+      "base": {
+        "qwen3.5:4b-q4_K_M": {
+          "adapter": "ollama-chat-v1",
+          "endpoint": "http://127.0.0.1:11434/api/chat",
+          "apiModel": "qwen3.5:4b-q4_K_M",
+          "defaultModeId": "default",
+          "modes": { "default": {} }
+        }
+      }
+    },
     "soniox": {
       "keyRef": "sonioxApiKey",
       "stt": {

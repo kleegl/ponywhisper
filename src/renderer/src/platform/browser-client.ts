@@ -25,7 +25,7 @@ export function createBrowserClient(): PonyWhisperClient {
   const bootstrap: AppBootstrap = { platform: 'browser demo', settings: defaultSettings, meters: initialMeters }
 
   const api: PonyWhisperApi = {
-    app: { bootstrap: async () => bootstrap, saveSettings: async (settings) => { bootstrap.settings = settings; return settings }, openSupport: async () => { try { window.open(supportUrl(bootstrap.settings.interfaceLanguage), '_blank', 'noopener,noreferrer'); return true } catch { return false } } },
+    app: { bootstrap: async () => bootstrap, saveSettings: async (settings) => { bootstrap.settings = settings; return settings }, setWindowAppearance: async (appearance) => { bootstrap.settings = { ...bootstrap.settings, windowAlwaysOnTop: appearance.alwaysOnTop, windowOpacity: appearance.opacity } }, openSupport: async () => { try { window.open(supportUrl(bootstrap.settings.interfaceLanguage), '_blank', 'noopener,noreferrer'); return true } catch { return false } } },
     updates: { getStatus: async () => ({ state: 'unavailable', currentVersion: '0.1.0' }), check: async () => {}, download: async () => {}, install: async () => false, onStatus: () => () => {} },
     models: {
       list: async (kind) => kind === 'stt'

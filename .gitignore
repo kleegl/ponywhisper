@@ -1,4 +1,8 @@
 node_modules/
+.venv-whisper/
+.local-models/
+__pycache__/
+*.pyc
 out/
 dist/
 release/

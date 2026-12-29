@@ -17,7 +17,7 @@ class ResizeObserverMock { observe(): void {} unobserve(): void {} disconnect():
 Object.defineProperty(window, 'ResizeObserver', { writable: true, value: ResizeObserverMock })
 Object.defineProperty(HTMLElement.prototype, 'scrollTo', { writable: true, value: vi.fn() })
 
-function createClient(options: { sessions?: SavedSession[]; details?: SessionDetails; failSource?: AudioSource; modelChecks?: Partial<Record<'stt' | 'base', ModelCheckResult>>; onboardingCompleted?: boolean; interfaceLanguage?: 'Russian' | 'English' } = {}) {
+function createClient(options: { sessions?: SavedSession[]; details?: SessionDetails; failSource?: AudioSource; modelChecks?: Partial<Record<'stt' | 'base', ModelCheckResult>>; onboardingCompleted?: boolean; interfaceLanguage?: 'Russian' | 'English'; saveSession?: boolean } = {}) {
   let transcriptListener: ((update: TranscriptUpdate) => void) | undefined
   const audioStart = vi.fn(async (source: AudioSource) => {
     if (source === options.failSource) throw new Error(`${source} unavailable`)
@@ -31,10 +31,10 @@ function createClient(options: { sessions?: SavedSession[]; details?: SessionDet
     clearHistory: vi.fn(async () => undefined),
     finishCurrent: vi.fn(async () => undefined)
   }
-  const settings = { ...defaultSettings, onboardingCompleted: options.onboardingCompleted ?? true, interfaceLanguage: options.interfaceLanguage ?? 'Russian', conversationLanguage: 'Russian', aimodels: { stt: { modelId: 'soniox.stt-rt-v6', modeId: 'default' }, base: { modelId: 'openai.gpt-6-luna', modeId: 'fast' } } }
+  const settings = { ...defaultSettings, saveSession: options.saveSession ?? defaultSettings.saveSession, onboardingCompleted: options.onboardingCompleted ?? true, interfaceLanguage: options.interfaceLanguage ?? 'Russian', conversationLanguage: 'Russian', aimodels: { stt: { modelId: 'soniox.stt-rt-v6', modeId: 'default' }, base: { modelId: 'openai.gpt-6-luna', modeId: 'fast' } } }
   const client: PonyWhisperClient = {
     runtime: 'browser',
-    app: { bootstrap: vi.fn(async () => ({ platform: 'test', settings, meters: initialMeters })), saveSettings: vi.fn(async (nextSettings) => nextSettings), openSupport: vi.fn(async () => true) },
+    app: { bootstrap: vi.fn(async () => ({ platform: 'test', settings, meters: initialMeters })), saveSettings: vi.fn(async (nextSettings) => nextSettings), setWindowAppearance: vi.fn(async () => {}), openSupport: vi.fn(async () => true) },
     updates: { getStatus: vi.fn(async () => ({ state: 'unavailable' as const, currentVersion: '0.1.0' })), check: vi.fn(async () => {}), download: vi.fn(async () => {}), install: vi.fn(async () => false), onStatus: vi.fn(() => () => {}) },
     models: { list: vi.fn(async () => []), check: vi.fn(async (kind: 'stt' | 'base') => options.modelChecks?.[kind] ?? { state: 'available' as const }) },
     keys: { list: vi.fn(async () => []), save: vi.fn(async () => []), remove: vi.fn(async () => []), check: vi.fn(async () => ({ state: 'available' as const })) },
@@ -79,6 +79,22 @@ describe('session lifecycle UI', () => {
     await user.click(await screen.findByRole('button', { name: 'Поддержать проект' }))
     expect(client.app.openSupport).toHaveBeenCalledOnce()
     expect(screen.queryByText('Скоро добавим варианты поддержки.')).toBeNull()
+  })
+
+  it.each(['Russian', 'English'] as const)('controls window pin and opacity in %s', async (language) => {
+    const user = userEvent.setup()
+    const { client } = createClient({ interfaceLanguage: language })
+    renderApp(client)
+    const pin = await screen.findByRole('button', { name: copy[language].windowAlwaysOnTopDescription })
+    await user.click(pin)
+    expect(client.app.setWindowAppearance).toHaveBeenCalledWith({ alwaysOnTop: true, opacity: 1 })
+    expect(pin.getAttribute('aria-pressed')).toBe('true')
+    const slider = screen.getByRole('slider', { name: copy[language].windowOpacity })
+    expect(slider.getAttribute('aria-valuetext')).toBe(copy[language].windowOpacityValue.replace('{percent}', '100'))
+    vi.mocked(client.app.setWindowAppearance).mockRejectedValueOnce(new Error('private OS error'))
+    await user.click(pin)
+    expect(await screen.findByText(copy[language].windowAppearanceError)).toBeTruthy()
+    expect(screen.queryByText('private OS error')).toBeNull()
   })
 
   it('persists the selected interface language when initial setup is completed', async () => {
@@ -415,6 +431,30 @@ describe('session lifecycle UI', () => {
     act(() => emitTranscript({ source: 'system', finalText: 'Late old text', interimText: '', finalDelta: 'Late old text' }))
 
     expect(screen.queryByText('Late old text')).toBeNull()
+  })
+
+  it.each(['pause', 'mute'] as const)('retains the final buffered phrase during %s without session history', async (action) => {
+    const user = userEvent.setup()
+    const { client, emitTranscript } = createClient({ saveSession: false })
+    const completion = deferred<undefined>()
+    const originalStop = vi.mocked(client.audio.stopSource).getMockImplementation()!
+    vi.mocked(client.audio.stopSource).mockImplementation(async (source) => {
+      if (source === 'microphone') await completion.promise
+      return originalStop(source)
+    })
+    renderApp(client)
+    await user.click(await screen.findByLabelText(copy.Russian.startSession))
+    await screen.findByText(copy.Russian.sessionActive)
+    await user.click(screen.getByLabelText(action === 'pause' ? copy.Russian.pauseSession : copy.Russian.muteMicrophone))
+    await waitFor(() => expect(client.audio.stopSource).toHaveBeenCalledWith('microphone'))
+
+    act(() => emitTranscript({ source: 'microphone', finalText: 'Хвост', interimText: '', finalDelta: 'Хвост' }))
+    expect(await screen.findByText('Хвост')).toBeTruthy()
+    await act(async () => { completion.resolve(undefined) })
+    if (action === 'pause') await screen.findByText(copy.Russian.sessionIdle)
+    act(() => emitTranscript({ source: 'microphone', finalText: 'Хвост Поздний', interimText: '', finalDelta: ' Поздний' }))
+    expect(screen.queryByText('Поздний')).toBeNull()
+    expect(screen.getByText('Хвост')).toBeTruthy()
   })
 
   it('allows reopening the paused session from history while protecting it from deletion', async () => {

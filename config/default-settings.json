@@ -1,4 +1,6 @@
 {
+  "windowAlwaysOnTop": false,
+  "windowOpacity": 1,
   "topic": "Anything",
   "audioMode": "speakers",
   "briefStyle": "default",

@@ -12,11 +12,14 @@ export function useExplanation() {
   const [brief, setBrief] = useState<RequestState>(emptyState)
   const [detailed, setDetailed] = useState<RequestState>(emptyState)
   const lastBriefRequest = useRef<ExplanationRequest | null>(null)
+  const requestVersion = useRef(0)
 
   const requestBrief = async (request: ExplanationRequest, clearDetailed: boolean): Promise<void> => {
+    const version = ++requestVersion.current
     setBrief({ answer: '', context: '', loading: true, error: null })
     if (clearDetailed) setDetailed(emptyState)
     const response = await client.explanation.explain(request)
+    if (version !== requestVersion.current) return
     if (response.ok) setBrief({ answer: response.result.answer, context: response.result.context, loading: false, error: null })
     else setBrief({ answer: '', context: '', loading: false, error: response.error.code })
   }
@@ -27,21 +30,23 @@ export function useExplanation() {
   }
   const explainDetailed = async (): Promise<void> => {
     if (!brief.answer || brief.loading) return
+    const version = requestVersion.current
     setDetailed({ answer: '', context: '', loading: true, error: null })
     const response = await client.explanation.explainDetailed(brief.answer)
+    if (version !== requestVersion.current) return
     if (response.ok) setDetailed({ answer: response.result.answer, context: response.result.context, loading: false, error: null })
     else setDetailed({ answer: '', context: '', loading: false, error: response.error.code })
   }
   const retryBrief = async (): Promise<void> => { if (lastBriefRequest.current && !brief.loading) await requestBrief(lastBriefRequest.current, false) }
   const retryDetailed = async (): Promise<void> => { await explainDetailed() }
-  const clear = (): void => { setBrief(emptyState); setDetailed(emptyState) }
+  const clear = (): void => { requestVersion.current += 1; setBrief(emptyState); setDetailed(emptyState) }
   return { brief, detailed, explain, explainDetailed, retryBrief, retryDetailed, clear }
 }
 
 /** Sends only a local transcript window: enough context for GPT, bounded IPC payload. */
 function createExplanationRequest(selection: TranscriptWordSelection) {
   const { transcriptText, startOffset, endOffset } = selection
-  if (transcriptText.length <= MAX_CONTEXT_CHARACTERS) return { source: selection.source, anchor: selection.word, wordIndex: selection.wordIndex, transcriptText }
+  if (transcriptText.length <= MAX_CONTEXT_CHARACTERS) return { source: selection.source, anchor: selection.word, wordIndex: selection.wordIndex, transcriptText, ...(selection.selectedText ? { selectedText: selection.selectedText } : {}) }
 
   const halfWindow = Math.floor(MAX_CONTEXT_CHARACTERS / 2)
   const requestedStart = Math.max(0, startOffset - halfWindow)
@@ -50,7 +55,7 @@ function createExplanationRequest(selection: TranscriptWordSelection) {
   const end = requestedEnd === transcriptText.length ? transcriptText.length : previousWhitespaceBoundary(transcriptText, requestedEnd)
   const context = transcriptText.slice(start, Math.max(end, endOffset))
   const wordIndex = context.slice(0, startOffset - start).match(/[\p{L}\p{N}]+/gu)?.length ?? 0
-  return { source: selection.source, anchor: selection.word, wordIndex, transcriptText: context }
+  return { source: selection.source, anchor: selection.word, wordIndex, transcriptText: context, ...(selection.selectedText ? { selectedText: selection.selectedText } : {}) }
 }
 
 function nextWhitespaceBoundary(text: string, position: number): number {

@@ -69,6 +69,20 @@ error-code boundary and test expectations.
 
 ## Browser and Electron development
 
+For local model integration, see [Whisper and Ollama](LOCAL-MODELS.md).
+On a prepared Windows checkout, `npm run dev:local` starts the two services and
+Electron in one terminal. `npm run dev:local -- -ServicesOnly` checks readiness
+without launching a second app window; repeating it must retain the existing
+service processes. Services intentionally remain running after the launcher exits.
+Protocol tests for the Python service can run without a downloaded model:
+`.\.venv-whisper\Scripts\python.exe scripts/local-whisper/test_server.py`.
+Local inference and recognition quality still require live validation.
+
+The Electron renderer development server binds to `127.0.0.1` explicitly.
+Electron uses that same address to load the UI, avoiding IPv4/IPv6 `localhost`
+resolution differences on Windows. After changing the development server
+configuration, stop `npm run dev` and start it again.
+
 `npm run web` starts a browser-only UI with deterministic simulated audio,
 transcripts, session and explanation responses. It does not request capture
 permissions, read keys or local databases, or contact providers. The renderer

@@ -19,6 +19,9 @@ describe('IPC validation', () => {
 
   it('validates bounded explanation and session inputs', () => {
     expect(isValidExplanationRequest({ source: 'microphone', anchor: 'term', wordIndex: 0, transcriptText: 'A term' })).toBe(true)
+    expect(isValidExplanationRequest({ source: 'microphone', anchor: 'A', wordIndex: 0, transcriptText: 'A term is here.', selectedText: 'A term is here.' })).toBe(true)
+    expect(isValidExplanationRequest({ source: 'microphone', anchor: 'A', wordIndex: 0, transcriptText: 'A term is here.', selectedText: 'Another sentence' })).toBe(false)
+    expect(isValidExplanationRequest({ source: 'microphone', anchor: 'A', wordIndex: 0, transcriptText: 'A'.repeat(2_001), selectedText: 'A'.repeat(2_001) })).toBe(false)
     expect(isValidExplanationRequest({ source: 'unknown', anchor: 'term', wordIndex: 0, transcriptText: 'A term' })).toBe(false)
     expect(isValidExplanationRequest({ source: 'system', anchor: 'term', wordIndex: -1, transcriptText: 'A term' })).toBe(false)
     expect(isValidDetailedAnswer('Explanation')).toBe(true)

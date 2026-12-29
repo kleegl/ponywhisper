@@ -6,6 +6,9 @@
   "type": "module",
   "scripts": {
     "dev": "electron-vite dev",
+    "dev:local": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/dev-local.ps1",
+    "local:whisper:setup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/local-whisper/setup.ps1",
+    "local:whisper": ".\\.venv-whisper\\Scripts\\python.exe scripts/local-whisper/server.py",
     "web": "vite --config vite.config.ts --host 127.0.0.1",
     "web:build": "vite build --config vite.config.ts",
     "build": "npm run typecheck && electron-vite build",
@@ -24,7 +27,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json && tsc --noEmit -p tests/renderer/tsconfig.json && tsc --noEmit -p tests/main/tsconfig.json",
     "test": "vitest run",
     "audit": "npm audit",
-    "audit:runtime": "npm audit --omit=dev --audit-level=high"
+    "audit:runtime": "npm audit --omit=dev --audit-level=high",
+    "postinstall": "node node_modules/electron/install.js"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
